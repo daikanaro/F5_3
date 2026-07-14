@@ -1,0 +1,89 @@
+{
+  "module": 2,
+  "title": "Pricing and the Greeks",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Which Greek measures how fast your delta changes as the underlying stock price moves?",
+      "choices": ["Theta", "Gamma", "Vega", "Rho"],
+      "answer": 1,
+      "explain": "Gamma is the rate of change of delta per $1 move in the underlying. It is the curvature (convexity) of the option's value, and it is why a long option's directional exposure grows as the trade moves in your favor."
+    },
+    {
+      "type": "mc",
+      "q": "What is the correct sign profile of a plain long put?",
+      "choices": [
+        "Negative delta, positive gamma, negative theta, positive vega",
+        "Negative delta, negative gamma, positive theta, positive vega",
+        "Positive delta, positive gamma, negative theta, negative vega",
+        "Negative delta, positive gamma, positive theta, negative vega"
+      ],
+      "answer": 0,
+      "explain": "All long options, calls and puts, are long gamma, long vega, and short theta (they pay decay). Only delta's sign differs: puts have negative delta (they gain when the stock falls)."
+    },
+    {
+      "type": "mc",
+      "q": "Two calls have the same strike, both at-the-money on the same stock. One expires tomorrow (1 DTE), the other in 60 days. Which statement is true?",
+      "choices": [
+        "The 1-DTE call has higher gamma and a more negative theta per day",
+        "The 1-DTE call has higher vega than the 60-DTE call",
+        "The 60-DTE call has higher gamma because it costs more",
+        "Gamma and theta are the same because the strike is the same"
+      ],
+      "answer": 0,
+      "explain": "ATM gamma concentrates as expiration approaches (delta must travel its full 0-to-1 range over a tiny price window), and theta accelerates in step because gamma and theta are two sides of the same trade. Vega works the other way: it grows with time to expiry, so the 60-DTE call has the larger vega."
+    },
+    {
+      "type": "mc",
+      "q": "A call is quoted with a delta of 0.25. Using the standard trader shorthand, what does that tell you?",
+      "choices": [
+        "The option's price will rise $25 if the stock rises $1",
+        "The option has roughly a 25% chance of expiring in-the-money, and one contract behaves like about 25 shares",
+        "The option is guaranteed to lose 75% of its value",
+        "The stock must rise 25% for the option to break even"
+      ],
+      "answer": 1,
+      "explain": "Delta doubles as a rough probability-of-expiring-ITM reading (the exact model probability is N(d2), slightly below call delta) and as share-equivalence: delta x 100 = about 25 shares of directional exposure per contract. It says nothing certain about final P&L, and breakeven depends on strike plus premium, not delta."
+    },
+    {
+      "type": "mc",
+      "q": "You buy a call the day before earnings. The stock rises 2% after the report, yet your call loses value. What is the most likely explanation?",
+      "choices": [
+        "The exchange repriced the strike after the announcement",
+        "Rho losses from an overnight interest-rate move",
+        "The post-earnings implied volatility crush (vega loss) plus a day of theta outweighed the delta and gamma gains",
+        "The contract multiplier changed from 100 to 10"
+      ],
+      "answer": 2,
+      "explain": "Long options are long vega. IV is typically bid up before earnings and collapses right after; that vega loss, plus a day of decay, can exceed the gain from a modest favorable move. Decomposing the day with delta x move + 0.5 x gamma x move^2 + theta + vega x IV-change shows exactly where the money went."
+    },
+    {
+      "type": "mc",
+      "q": "Why do traders holding options for hours to a few months generally ignore rho?",
+      "choices": [
+        "Rho only applies to index options",
+        "Rho is exactly zero for all calls",
+        "Brokers do not publish rho, so it cannot be managed",
+        "Rho scales with time to expiry and rates move slowly, so for short-dated options a realistic rate change is worth only a dollar or two per contract"
+      ],
+      "answer": 3,
+      "explain": "A 30-DTE ATM call on a $100 stock has rho of only about $0.04 per share per full percentage point of rates, so a realistic 0.25% repricing is worth roughly $1 per contract. That is noise next to daily gamma, theta, and vega swings. Rho matters for LEAPS and large institutional books, not for a 0-to-90-day trade."
+    },
+    {
+      "type": "numeric",
+      "q": "A call has delta 0.55 and gamma 0.06 (both per share). The stock rises $3.00. Using the delta-gamma approximation, what is the P&L for one contract (multiplier 100)? Answer in dollars, rounded to the nearest dollar.",
+      "answer": 192,
+      "tolerance": 1,
+      "unit": "$",
+      "explain": "Delta term: 0.55 x 3.00 = 1.65 per share. Gamma term: 0.5 x 0.06 x 3.00^2 = 0.5 x 0.06 x 9 = 0.27 per share. Total 1.65 + 0.27 = 1.92 per share, times 100 = $192. The gamma term adds about 16% on top of the pure-delta estimate: that is convexity working for the long holder."
+    },
+    {
+      "type": "numeric",
+      "q": "You buy one 100-strike call for a premium of $4.20 per share. Ignoring commissions, at what stock price at expiration do you break even? Answer in dollars, to the nearest cent.",
+      "answer": 104.2,
+      "tolerance": 0.01,
+      "unit": "$",
+      "explain": "Long call breakeven at expiration = strike + premium = 100 + 4.20 = $104.20. Below the strike you lose the full $420 paid; between 100 and 104.20 the intrinsic value recovers only part of the premium; above 104.20 every additional dollar in the stock is $100 of profit per contract."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "module": 1,
+  "title": "Options Fundamentals",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "A call option on stock ABC is quoted at $4.25. Ignoring commissions, how much cash does it take to buy one contract?",
+      "choices": ["$4.25", "$42.50", "$425.00", "$4,250.00"],
+      "answer": 2,
+      "explain": "Premiums are quoted per share and one standard contract covers 100 shares, so total cost = 4.25 x 100 = $425."
+    },
+    {
+      "type": "mc",
+      "q": "Which position carries the OBLIGATION to buy 100 shares at the strike if assigned?",
+      "choices": ["Long call", "Long put", "Short call", "Short put"],
+      "answer": 3,
+      "explain": "A short put has sold someone else the right to sell shares at the strike; if that holder exercises, the short put is assigned and must buy 100 shares at the strike. Longs hold rights, shorts hold obligations, and a short call would be obligated to SELL shares, not buy."
+    },
+    {
+      "type": "mc",
+      "q": "Stock XYZ trades at $72.00. Which of these options is in the money?",
+      "choices": ["The 75 call", "The 70 put", "The 75 put", "The 72 call"],
+      "answer": 2,
+      "explain": "A put is ITM when the strike is above the stock price: 75 > 72, so the 75 put is ITM by $3.00. The 75 call is OTM (stock below strike), the 70 put is OTM (stock above strike), and the 72 call is at the money."
+    },
+    {
+      "type": "mc",
+      "q": "At the moment of expiration, the extrinsic (time) value of any option is:",
+      "choices": ["Zero - the option is worth intrinsic value only", "Equal to its intrinsic value", "At its maximum for ATM strikes", "Equal to the premium originally paid"],
+      "answer": 0,
+      "explain": "Extrinsic value is payment for remaining time and volatility. With no time left, it decays to exactly zero, leaving every option worth only max(S-K, 0) for calls or max(K-S, 0) for puts."
+    },
+    {
+      "type": "mc",
+      "q": "Which statement correctly contrasts SPX options with SPY options?",
+      "choices": ["SPX options can be exercised early; SPY options cannot", "SPX options are European-style and cash-settled; SPY options are American-style and deliver shares", "SPY options are cash-settled; SPX options deliver 100 shares of the index", "Both settle in shares, but SPX uses a 1,000 multiplier"],
+      "answer": 1,
+      "explain": "SPX is a European-style, cash-settled index option: no early exercise, and ITM expiration pays the intrinsic value in cash. SPY is an American-style ETF option: exercisable any time and physically settled with 100 shares."
+    },
+    {
+      "type": "mc",
+      "q": "At expiration, the OCC automatically exercises a long option (absent contrary instructions) when it finishes in the money by at least:",
+      "choices": ["$0.01", "$0.05", "$0.25", "$1.00"],
+      "answer": 0,
+      "explain": "The auto-exercise threshold is $0.01. Even one cent ITM triggers exercise, which is why traders who don't want shares must close ITM longs (or file do-not-exercise instructions) before the closing bell on expiration day."
+    },
+    {
+      "type": "numeric",
+      "q": "You buy one XYZ 110 put for $4.60 per share. What is your breakeven stock price at expiration? Answer in dollars, to the nearest cent.",
+      "answer": 105.40,
+      "tolerance": 0.01,
+      "unit": "$",
+      "explain": "Long put breakeven = strike - premium = 110 - 4.60 = $105.40. Below that price the put's intrinsic value exceeds what you paid."
+    },
+    {
+      "type": "numeric",
+      "q": "You sell one XYZ 105 call and collect $2.80 per share ($280 total). At expiration the stock closes at $109.00. What is your total profit or loss in dollars (use a negative number for a loss, rounded to the nearest dollar)?",
+      "answer": -120,
+      "tolerance": 0.5,
+      "unit": "$",
+      "explain": "Intrinsic value at expiry = 109 - 105 = $4.00 per share, so the assignment costs you $400. You keep the $280 credit: P&L = 280 - 400 = -$120."
+    }
+  ]
+}

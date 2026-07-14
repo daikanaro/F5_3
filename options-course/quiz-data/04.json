@@ -1,0 +1,94 @@
+{
+  "module": 4,
+  "title": "Short-Term Strategies (0DTE to ~2 weeks)",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "In the 0-14 DTE regime, which pair of Greeks dominates a long option's daily P&L, with vega fading to a minor role?",
+      "choices": [
+        "Gamma and theta",
+        "Vega and rho",
+        "Delta and rho",
+        "Theta and vega"
+      ],
+      "answer": 0,
+      "explain": "Short-dated ATM options have exploding gamma (delta travels its whole range over a small price window) and accelerating theta (value decays roughly with the square root of time remaining, so the last days burn fastest). Vega shrinks with sqrt(T), so ordinary day-to-day IV changes matter far less than they do at 60-90 DTE - the exception is holding across a scheduled vol event like earnings."
+    },
+    {
+      "type": "mc",
+      "q": "You have high conviction that a stock breaking out today will rise about 5% within a week. Following this module's strike-selection guidance, which option do you buy?",
+      "choices": [
+        "A 0.05-delta far-OTM weekly, because it is cheapest",
+        "An ITM call with delta around 0.60-0.75",
+        "A deep-ITM call with delta 0.99, because it cannot lose",
+        "An OTM call with delta around 0.10, for maximum leverage"
+      ],
+      "answer": 1,
+      "explain": "Conviction trades belong in the 0.60-0.75 delta band: mostly intrinsic value, modest extrinsic burn, and a breakeven barely above spot, so a modest move already profits. The 0.20-0.35 delta band is for convexity bets on outsized moves and usually expires worthless; 0.05-0.10 delta is lotto territory; 0.99 delta still loses the full premium if the stock falls and gives up most of the leverage you came for."
+    },
+    {
+      "type": "mc",
+      "q": "Compared with holding a naked long call on the same view, what does a short-dated call debit vertical give up, and what does it get in return?",
+      "choices": [
+        "It gives up defined risk in exchange for unlimited profit",
+        "It gives up all directional exposure in exchange for positive theta",
+        "It gives up profit above the short strike in exchange for lower cost and much smaller theta and IV-crush exposure",
+        "It gives up liquidity in exchange for a lower breakeven only"
+      ],
+      "answer": 2,
+      "explain": "The short leg caps the payoff at the spread width, so everything above the short strike is surrendered. In exchange the debit (max loss) shrinks, the breakeven drops, and the short leg offsets most of the long leg's theta and vega - which is exactly what you want when tenors are short or IV is elevated. If the thesis is a huge move, don't cap it; if the thesis is a defined target, the spread usually wins the realistic range."
+    },
+    {
+      "type": "mc",
+      "q": "A stock's at-the-money straddle expiring right after earnings costs $9 with the stock at $100. The stock moves +6% on the report. What most likely happens to the straddle buyer, and why?",
+      "choices": [
+        "They profit about 6%, matching the stock's move",
+        "They lose money: the +6% move is inside the ~9% implied move, and the post-earnings IV crush strips extrinsic value from both legs",
+        "They profit because any move beats a straddle's breakeven",
+        "They lose only if the stock also moves after the open"
+      ],
+      "answer": 1,
+      "explain": "Straddle cost divided by spot approximates the implied move: 9/100 = about 9%. A 6% move is inside what was already priced, and when IV collapses after the report both legs lose their event premium, so the straddle typically marks below the $9 paid despite the big move. The bet is movement BEYOND the implied move, not movement itself. Defined-risk alternatives: a directional debit vertical (the short leg absorbs most of the crush) or buying the move after the crush at reset IV."
+    },
+    {
+      "type": "mc",
+      "q": "According to this module's hard sizing rules, what is the most a single long 0DTE ticket should risk, and what should you do after two full stop-outs in one day?",
+      "choices": [
+        "Up to 5% per ticket; double the next position to recover",
+        "Up to 2% per ticket; switch to selling premium for the rest of the day",
+        "No fixed limit if conviction is high; keep trading until flat on the day",
+        "About 0.5% of the account per ticket; stop trading for the day"
+      ],
+      "answer": 3,
+      "explain": "Long 0DTE tickets frequently go to zero - roughly 70-85% of far-OTM buys lose even with active exits - so each ticket is capped near 0.5% of the account (about 1% across all simultaneous 0DTE risk), and two full losers end the trading day. The daily stop exists because the third trade after two quick losses is usually a tilt trade, and tilt, not gamma, is the real account-killer."
+    },
+    {
+      "type": "mc",
+      "q": "You are long a 6-DTE call bought for a specific catalyst. The catalyst passed yesterday with no move; the option is down 40% and the chart looks 'fine.' What does this module say to do?",
+      "choices": [
+        "Exit now: the thesis is dead and accelerating theta punishes waiting, so this is a textbook time-stop",
+        "Hold to the -50% price stop, since only price stops matter",
+        "Average down to lower your cost basis while the chart is intact",
+        "Roll to a lower strike in the same expiry to add delta"
+      ],
+      "answer": 0,
+      "explain": "Short-dated longs need two stops: a price stop on the premium AND a time stop on the thesis. When the catalyst fires and nothing happens, the reason for owning that expiry is gone - waiting means paying theta that accelerates every remaining day for a thesis that already failed. Averaging down adds decay to a broken timing bet, and 'the chart looks fine' is a stock argument, not an options argument: stock has no deadline, your contract does."
+    },
+    {
+      "type": "numeric",
+      "q": "You buy a 100/105 call debit vertical for a net debit of $1.75 per share (contract multiplier 100). What is the maximum profit for one spread, in dollars, at expiration? Round to the nearest dollar.",
+      "answer": 325,
+      "tolerance": 0.5,
+      "unit": "$",
+      "explain": "Max profit = (width - debit) x 100 = (5.00 - 1.75) x 100 = $325, achieved with the stock at or above 105 at expiration. Max loss is the debit, $175 (stock at or below 100), and the expiry breakeven is 100 + 1.75 = $101.75. As a return, 3.25/1.75 is about +186% at max."
+    },
+    {
+      "type": "numeric",
+      "q": "In the morning you buy one 0DTE SPX 6025 call for $4.00 (SPX multiplier 100). SPX settles at 6060 at the close. What is your P&L for the contract at expiration, in dollars? Round to the nearest dollar.",
+      "answer": 3100,
+      "tolerance": 1,
+      "unit": "$",
+      "explain": "Settlement value = max(6060 - 6025, 0) = 35.00 per share. P&L = (35.00 - 4.00) x 100 = +$3,100, a +775% return on a roughly 0.6% index move - 0DTE gamma converting a small underlying move into a multi-x option return. Had SPX settled anywhere below 6025, the same contract would have lost the full $400."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "module": 5,
+  "title": "Mid-Term Strategies (2 weeks to ~3 months)",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "What most distinguishes the mid-dated regime (roughly 30-90 DTE) from the 0DTE-to-2-week regime?",
+      "choices": [
+        "Theta becomes the dominant Greek and vega becomes negligible",
+        "Vega becomes a first-order risk while theta decay is slower and more manageable",
+        "Gamma is at its maximum at 60 DTE",
+        "Options stop responding to implied volatility changes after 30 DTE"
+      ],
+      "answer": 1,
+      "explain": "Vega scales roughly with sqrt(T), so 60-day options carry large IV exposure, while ATM time decay per day is much slower than in the final two weeks. Gamma, by contrast, is highest near expiry, not at 60 DTE. Mid-dated trades are always partly volatility trades."
+    },
+    {
+      "type": "mc",
+      "q": "A 90/95 bull put spread (same expiry) is sold for a $1.60 credit. Ignoring rates and fees, roughly what should the 90/95 bull call spread at the same strikes and expiry cost as a debit?",
+      "choices": [
+        "$1.60",
+        "$3.40",
+        "$5.00",
+        "$6.60"
+      ],
+      "answer": 1,
+      "explain": "The two structures have identical payoff graphs by put-call parity, so credit + debit must equal the width: debit = 5.00 - 1.60 = $3.40. Both then show max profit $160 (the put spread's credit; for the call spread, width minus debit = 5.00 - 3.40 = $1.60), max loss $340, and the same breakeven of 90 + 3.40 = 95 - 1.60 = $93.40."
+    },
+    {
+      "type": "mc",
+      "q": "You sold a 45-DTE iron condor for a $2.40 credit. Which pair of management rules matches the standard mechanical approach taught in this module?",
+      "choices": [
+        "Take profit by buying it back at $1.20, and cut the loss if the mark reaches $7.20",
+        "Hold to expiry for the full credit, and never close early at a loss",
+        "Take profit at 90% of the credit, and stop out if the loss reaches 10x the credit",
+        "Add a second condor at double size whenever the first one is tested"
+      ],
+      "answer": 0,
+      "explain": "Close at 50% of credit: buy back at 2.40 x 0.5 = $1.20 for a $120 gain. Exit at a loss of 2x the credit (2 x $2.40 = $4.80 loss), which means the condor marks at 2.40 + 4.80 = $7.20. Holding for the last pennies through gamma week and martingaling into tested positions are how condor accounts die."
+    },
+    {
+      "type": "mc",
+      "q": "At expiration, where does a call backspread (sell 1 lower-strike call, buy 2 higher-strike calls, opened for a credit) take its maximum loss?",
+      "choices": [
+        "Exactly at the short (lower) strike",
+        "Exactly at the long (higher) strike",
+        "Far below both strikes",
+        "There is no maximum - loss is unlimited to the upside"
+      ],
+      "answer": 1,
+      "explain": "At the long strike, the short call has its maximum intrinsic loss you have not yet offset (the full width against you) while both long calls still expire worthless: max loss = width - credit. Below the short strike you keep the credit, and far above both strikes the two longs give net +1 delta and unlimited profit. The 'valley of death' bottoms exactly at the long strike at expiry."
+    },
+    {
+      "type": "mc",
+      "q": "A long calendar spread (sell 30-DTE 100 call, buy 90-DTE 100 call) is opened with the stock at $100. Which combination describes its main Greek exposures?",
+      "choices": [
+        "Short vega, negative theta, long gamma",
+        "Long vega, positive theta, short gamma near the strike",
+        "Short vega, positive theta, long gamma",
+        "Long vega, negative theta, long gamma"
+      ],
+      "answer": 1,
+      "explain": "The back-month option you own has roughly sqrt(3) = 1.7x the front option's vega, so the position is net long vega. The front option decays faster, so net theta is positive. The short front option dominates gamma near the strike, so the position is short gamma - it wants the stock to sit still while IV holds or rises."
+    },
+    {
+      "type": "mc",
+      "q": "Which of these rolls is the clearest case of denial rather than discipline?",
+      "choices": [
+        "Rolling a tested credit spread out in time at the same strikes for an additional net credit, with the original thesis intact",
+        "Closing a spread at the pre-planned 2x-credit loss and not reopening it",
+        "Paying a net debit to roll a losing spread out and over an upcoming earnings report, doubling the size to get back to even",
+        "Rolling an untested short strike closer to collect more credit, treated and sized as a brand-new trade"
+      ],
+      "answer": 2,
+      "explain": "Paying a debit increases max loss, rolling across a binary event adds a risk you would not otherwise take, and doubling size to recover a loss is martingale behavior. Rolling for a credit with the thesis intact reduces max loss and improves the breakeven; taking a planned stop is discipline by definition."
+    },
+    {
+      "type": "numeric",
+      "q": "You buy one 100/110 bull call spread (buy the 100 call, sell the 110 call, same expiry) for a net debit of $4.20 per share. With the standard 100 multiplier, what is your maximum profit in dollars for the one-lot? Round to the nearest dollar.",
+      "answer": 580,
+      "tolerance": 1,
+      "unit": "$",
+      "explain": "Max profit per share = width - debit = (110 - 100) - 4.20 = $5.80, reached at or above $110 at expiry. Per contract spread: 5.80 x 100 = $580. Max loss is the $420 debit and breakeven is 100 + 4.20 = $104.20."
+    },
+    {
+      "type": "numeric",
+      "q": "With the stock at $105 you sell an iron condor: short 95 put, long 90 put, short 115 call, long 120 call, all same expiry, for a total credit of $1.70 per share. What is the UPPER breakeven stock price at expiration, in dollars to the cent?",
+      "answer": 116.7,
+      "tolerance": 0.01,
+      "unit": "$",
+      "explain": "Upper breakeven = short call strike + total credit = 115 + 1.70 = $116.70. Above that, losses on the call spread exceed the credit collected. The lower breakeven is 95 - 1.70 = $93.30, and max loss is 5.00 - 1.70 = $3.30 per share ($330)."
+    }
+  ]
+}

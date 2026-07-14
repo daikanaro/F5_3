@@ -1,0 +1,1773 @@
+<title>Options Trading: Short &amp; Mid-Term Leverage — Interactive Course</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* ============ tokens ============ */
+:root{
+  --page:#f9f9f7; --card:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --hairline:rgba(11,11,11,.10);
+  --accent:#2a78d6; --accent-strong:#1c5cab; --accent-wash:rgba(42,120,214,.08);
+  --profit:#006300; --profit-mark:#0ca30c; --loss:#d03b3b;
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100;
+  --right-wash:rgba(12,163,12,.10); --wrong-wash:rgba(208,59,59,.10);
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#0d0d0d; --card:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --hairline:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-strong:#6da7ec; --accent-wash:rgba(57,135,229,.12);
+    --profit:#0ca30c; --profit-mark:#0ca30c; --loss:#d03b3b;
+    --s1:#3987e5; --s2:#199e70; --s3:#c98500;
+    --right-wash:rgba(12,163,12,.14); --wrong-wash:rgba(208,59,59,.16);
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0d0d0d; --card:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --hairline:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-strong:#6da7ec; --accent-wash:rgba(57,135,229,.12);
+  --profit:#0ca30c; --profit-mark:#0ca30c; --loss:#d03b3b;
+  --s1:#3987e5; --s2:#199e70; --s3:#c98500;
+  --right-wash:rgba(12,163,12,.14); --wrong-wash:rgba(208,59,59,.16);
+}
+:root[data-theme="light"]{
+  --page:#f9f9f7; --card:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --hairline:rgba(11,11,11,.10);
+  --accent:#2a78d6; --accent-strong:#1c5cab; --accent-wash:rgba(42,120,214,.08);
+  --profit:#006300; --profit-mark:#0ca30c; --loss:#d03b3b;
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100;
+  --right-wash:rgba(12,163,12,.10); --wrong-wash:rgba(208,59,59,.10);
+}
+
+/* ============ base ============ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--hairline);border-radius:6px;padding:6px 9px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,.mono{font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ chrome ============ */
+header{position:sticky;top:0;z-index:20;background:var(--page);border-bottom:1px solid var(--hairline)}
+.bar{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:1px;margin-right:auto}
+.brand .t{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.brand .s{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+nav{display:flex;gap:4px}
+nav button{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink2)}
+nav button:hover{background:var(--accent-wash)}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--page)}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+.view{display:none}
+.view.active{display:block}
+footer{max-width:1080px;margin:0 auto;padding:24px 20px 48px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--hairline)}
+
+/* ============ cards & layout ============ */
+.card{background:var(--card);border:1px solid var(--hairline);border-radius:10px;padding:22px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.deck{color:var(--ink2);max-width:64ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero{padding:30px 26px;margin-bottom:22px}
+.hero h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;margin:6px 0 10px}
+.hero .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.hero .step{border-top:2px solid var(--accent);padding-top:8px;font-size:14px;color:var(--ink2)}
+.hero .step b{color:var(--ink);display:block;margin-bottom:2px}
+.risknote{margin-top:18px;font-size:13px;color:var(--ink2);border-left:3px solid var(--loss);padding:4px 0 4px 12px}
+
+.mcard h3{font-size:17px;margin:4px 0 10px}
+.mcard ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px;display:flex;flex-direction:column;gap:5px}
+.mcard .formulas{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mcard .formulas span{font-family:var(--mono);font-size:11.5px;background:var(--accent-wash);color:var(--accent-strong);border-radius:5px;padding:3px 8px}
+.mcard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--hairline)}
+.mcard .file{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.btn{display:inline-block;padding:7px 14px;border-radius:7px;font-size:13.5px;font-weight:600;background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-strong)}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--hairline)}
+.btn.ghost:hover{background:var(--accent-wash)}
+
+/* ============ tools ============ */
+.tool h2{font-size:19px;letter-spacing:-.01em}
+.tool .sub{color:var(--muted);font-size:13.5px;margin:4px 0 16px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;margin-bottom:16px}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink2)}
+.ctl label{font-weight:600}
+.ctl input[type=number]{width:96px}
+.ctl input[type=range]{width:150px;accent-color:var(--accent);padding:0;border:none;background:none}
+.ctl .rv{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 4px}
+.tile{border:1px solid var(--hairline);border-radius:8px;padding:10px 12px}
+.tile .l{font-size:11.5px;color:var(--muted)}
+.tile .v{font-size:19px;font-weight:650;margin-top:2px}
+.tile .v.pos{color:var(--profit)} .tile .v.neg{color:var(--loss)}
+.legtable{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+.legtable th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:4px 10px 6px 0;border-bottom:1px solid var(--hairline)}
+.legtable td{padding:7px 10px 7px 0;border-bottom:1px solid var(--hairline)}
+.legtable input{width:84px;font-family:var(--mono);font-size:13px}
+.legtable .side-buy{color:var(--profit);font-weight:700}
+.legtable .side-sell{color:var(--loss);font-weight:700}
+.chartwrap{position:relative;overflow-x:auto}
+.chartwrap svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--hairline);border-radius:7px;padding:7px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.10);display:none;min-width:120px;z-index:5}
+.tip .tx{font-family:var(--mono);color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.tip .trow{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.tip .trow .k{display:inline-block;width:12px;height:0;border-top:3px solid;border-radius:2px}
+.tip .trow .n{color:var(--ink2);font-size:12px;margin-right:auto}
+.tip .trow .v{font-family:var(--mono);font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;border-top:3px solid;border-radius:2px;display:inline-block}
+.recovery{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.recovery th,.recovery td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--hairline)}
+.recovery th:first-child,.recovery td:first-child{text-align:left}
+.recovery td{font-family:var(--mono)}
+
+/* ============ quiz ============ */
+.modchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.modchips button{border:1px solid var(--hairline);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink2);background:var(--card)}
+.modchips button:hover{background:var(--accent-wash)}
+.modchips button[aria-selected="true"]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.modchips .pct{font-family:var(--mono);font-size:11px;margin-left:6px;color:inherit;opacity:.75}
+.quizhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.quizhead h2{font-size:18px;margin-right:auto}
+.scorechip{font-family:var(--mono);font-size:13px;background:var(--accent-wash);color:var(--accent-strong);padding:5px 12px;border-radius:999px}
+.q{padding:18px 20px}
+.q .qn{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
+.q .qt{font-weight:600;margin:6px 0 12px;max-width:70ch}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--hairline);border-radius:8px;padding:10px 13px;font-size:14.5px;color:var(--ink);background:var(--page)}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice:disabled{cursor:default}
+.choice .idx{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.choice.right{background:var(--right-wash);border-color:var(--profit-mark)}
+.choice.wrong{background:var(--wrong-wash);border-color:var(--loss)}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numrow input{width:140px;font-family:var(--mono)}
+.numrow .unit{color:var(--muted);font-size:13px}
+.verdict{font-weight:700;font-size:13.5px;margin-top:10px}
+.verdict.right{color:var(--profit)} .verdict.wrong{color:var(--loss)}
+.explain{margin-top:8px;font-size:13.5px;color:var(--ink2);border-left:3px solid var(--accent);padding:2px 0 2px 12px;max-width:72ch}
+.exam-summary .big{font-size:40px;font-weight:700;letter-spacing:-.02em}
+.exam-summary .perline{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--hairline)}
+.exam-summary .perline .n{color:var(--ink2)}
+.exam-summary .perline .c{font-family:var(--mono)}
+</style>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <span class="t">Options: Short &amp; Mid-Term Leverage</span>
+      <span class="s">interactive companion · 8 modules · 64 quiz problems</span>
+    </div>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" data-view="learn" aria-selected="true">Learn</button>
+      <button role="tab" data-view="tools" aria-selected="false">Tools</button>
+      <button role="tab" data-view="quiz" aria-selected="false">Quiz</button>
+      <button role="tab" data-view="exam" aria-selected="false">Exam</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= LEARN ================= -->
+  <section class="view active" id="view-learn">
+    <div class="card hero">
+      <span class="eyebrow">A course in aggressive, surviving-to-compound options trading</span>
+      <h1>Trade the convexity. Respect the math.</h1>
+      <p class="deck">Eight modules on short-to-mid-term options trading with real leverage: 0DTE to ~3-month holding periods, directional and volatility strategies, and the position-sizing math that separates high-risk/high-return from high-risk/broke. Read the module files for depth; use this app to check your knowledge and run the numbers.</p>
+      <div class="steps">
+        <div class="step"><b>1 · Read</b>Work through each module file in order — every strategy comes with worked dollar examples.</div>
+        <div class="step"><b>2 · Check</b>Do the module's Knowledge Check, then take its quiz here. 80%+ before moving on.</div>
+        <div class="step"><b>3 · Simulate</b>Use the Tools tab to price payoffs, watch the Greeks, and stress-test your sizing.</div>
+        <div class="step"><b>4 · Graduate</b>Pass the Exam, then follow the 90-day roadmap in module 08 with real (small) size.</div>
+      </div>
+      <p class="risknote">Educational material, not financial advice. Options can lose 100% of premium in hours, and short options can lose more than you invested. Every claim here assumes you read module 06 (sizing &amp; risk of ruin) before trading a dollar.</p>
+    </div>
+    <div class="grid2" id="modulegrid"></div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="view" id="view-tools">
+    <div class="stack">
+
+      <div class="card tool">
+        <span class="eyebrow">Tool 01</span>
+        <h2>Payoff builder</h2>
+        <p class="sub">Expiration P&amp;L for the course's core structures. Premiums are auto-priced with Black-Scholes from spot/IV/DTE — edit any strike, premium, or quantity and the graph re-draws. One contract = 100 shares.</p>
+        <div class="controls">
+          <div class="ctl"><label for="po-strategy">Strategy</label>
+            <select id="po-strategy"></select></div>
+          <div class="ctl"><label for="po-spot">Spot $</label><input type="number" id="po-spot" value="100" step="1" min="1"></div>
+          <div class="ctl"><label for="po-iv">IV %</label><input type="number" id="po-iv" value="30" step="1" min="1" max="400"></div>
+          <div class="ctl"><label for="po-dte">DTE</label><input type="number" id="po-dte" value="30" step="1" min="1" max="365"></div>
+          <div class="ctl"><label>&nbsp;</label><button class="btn ghost" id="po-reprice">Re-price legs</button></div>
+        </div>
+        <table class="legtable"><thead><tr><th>Side</th><th>Qty</th><th>Type</th><th>Strike</th><th>Premium</th></tr></thead><tbody id="po-legs"></tbody></table>
+        <div class="chartwrap" id="po-chart"></div>
+        <div class="tiles" id="po-tiles"></div>
+      </div>
+
+      <div class="card tool">
+        <span class="eyebrow">Tool 02</span>
+        <h2>Greeks explorer</h2>
+        <p class="sub">Black-Scholes value and Greeks for a single option. The chart shows value against spot at three snapshots in time — watch extrinsic value melt toward the expiration hockey stick. Module 02 explains every tile.</p>
+        <div class="controls">
+          <div class="ctl"><label for="gx-type">Type</label>
+            <select id="gx-type"><option value="call">Call</option><option value="put">Put</option></select></div>
+          <div class="ctl"><label for="gx-spot">Spot <span class="rv" id="gx-spot-v">100</span></label><input type="range" id="gx-spot" min="60" max="140" value="100" step="0.5"></div>
+          <div class="ctl"><label for="gx-strike">Strike $</label><input type="number" id="gx-strike" value="100" step="1" min="1"></div>
+          <div class="ctl"><label for="gx-dte">DTE <span class="rv" id="gx-dte-v">30</span></label><input type="range" id="gx-dte" min="1" max="120" value="30" step="1"></div>
+          <div class="ctl"><label for="gx-iv">IV % <span class="rv" id="gx-iv-v">30</span></label><input type="range" id="gx-iv" min="5" max="150" value="30" step="1"></div>
+          <div class="ctl"><label for="gx-r">Rate %</label><input type="number" id="gx-r" value="4" step="0.25" min="0" max="15"></div>
+        </div>
+        <div class="tiles" id="gx-tiles"></div>
+        <div class="chartwrap" id="gx-chart"></div>
+        <div class="legend" id="gx-legend"></div>
+      </div>
+
+      <div class="card tool">
+        <span class="eyebrow">Tool 03</span>
+        <h2>Risk lab — sizing &amp; ruin</h2>
+        <p class="sub">Fixed-fractional sizing simulator: 4,000 Monte-Carlo equity paths of your strategy. "Ruin" here = drawdown to half the account, the point where most traders break. Kelly math from module 06; expectancy math from module 08.</p>
+        <div class="controls">
+          <div class="ctl"><label for="rl-acct">Account $</label><input type="number" id="rl-acct" value="10000" step="500" min="100"></div>
+          <div class="ctl"><label for="rl-risk">Risk per trade %</label><input type="number" id="rl-risk" value="2" step="0.5" min="0.1" max="100"></div>
+          <div class="ctl"><label for="rl-win">Win rate %</label><input type="number" id="rl-win" value="40" step="1" min="1" max="99"></div>
+          <div class="ctl"><label for="rl-payoff">Avg win / avg loss</label><input type="number" id="rl-payoff" value="2" step="0.1" min="0.1" max="50"></div>
+          <div class="ctl"><label for="rl-n">Trades</label><input type="number" id="rl-n" value="100" step="10" min="10" max="1000"></div>
+        </div>
+        <div class="tiles" id="rl-tiles"></div>
+        <h3 style="font-size:14px;margin-top:18px">The hole gets deeper faster than it fills</h3>
+        <table class="recovery"><thead><tr><th>Drawdown</th><th>Gain needed to recover</th></tr></thead><tbody>
+          <tr><td>−10%</td><td>+11.1%</td></tr>
+          <tr><td>−20%</td><td>+25.0%</td></tr>
+          <tr><td>−30%</td><td>+42.9%</td></tr>
+          <tr><td>−50%</td><td>+100%</td></tr>
+          <tr><td>−70%</td><td>+233%</td></tr>
+          <tr><td>−90%</td><td>+900%</td></tr>
+        </tbody></table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="view" id="view-quiz">
+    <div class="modchips" id="quiz-chips" role="tablist" aria-label="Quiz modules"></div>
+    <div id="quiz-body"></div>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section class="view" id="view-exam">
+    <div class="card" style="margin-bottom:16px">
+      <span class="eyebrow">Final exam</span>
+      <h2 style="font-size:19px;margin:6px 0 8px">24 questions, 3 drawn at random from each module</h2>
+      <p class="deck" style="font-size:14px">Answers lock as you go, score appears when you finish. A serious pass is 20+. Retake with a fresh draw any time.</p>
+      <div class="row" style="margin-top:14px"><button class="btn" id="exam-new">New exam</button><span class="scorechip" id="exam-progress" hidden></span></div>
+    </div>
+    <div id="exam-body"></div>
+  </section>
+</main>
+
+<footer>
+  Companion app for the <span class="mono">options-course/</span> module files (01–08). All prices are model prices for education; live markets add spread, skew, and slippage (module 07). Nothing here is investment, tax, or legal advice — it's a gym, not a signal service.
+</footer>
+
+<script>
+'use strict';
+/* ================= data (injected at build time) ================= */
+const MODULES = [
+ {
+  "module": 1,
+  "file": "01-options-fundamentals.md",
+  "title": "Options Fundamentals",
+  "keyPoints": [
+   "Calls and puts split into four basic positions: long options have capped loss (the premium) and open-ended upside; short options have capped gain and open-ended or near-total-notional downside.",
+   "One contract controls 100 shares, so a $2.35 quote costs $235; index products like SPX/SPY/QQQ list an expiration every trading day, enabling 0DTE trading.",
+   "Premium = intrinsic + extrinsic value; OTM options are 100% extrinsic, extrinsic peaks ATM, and it decays to exactly zero at expiration.",
+   "Expiration breakevens are strike + premium (calls) and strike - premium (puts) - a stock can move in your direction and your long option can still lose 100%.",
+   "Close rather than exercise: exercising forfeits remaining extrinsic value, and the OCC auto-exercises anything ITM by $0.01 or more at expiration.",
+   "Leverage cuts both ways: an 8% stock move turned a $3.00 ATM call into +166.7% while the same capital in shares made +8%, but a flat-to-down stock takes the option to -100% - position size times leverage is the real risk."
+  ],
+  "formulas": [
+   "call intrinsic = max(S - K, 0); put intrinsic = max(K - S, 0); premium = intrinsic + extrinsic",
+   "long call P&L per share at expiration = max(S - K, 0) - premium; breakeven = K + premium",
+   "long put P&L per share at expiration = max(K - S, 0) - premium; breakeven = K - premium",
+   "effective leverage (lambda) ~= delta x stock price / option price"
+  ]
+ },
+ {
+  "module": 2,
+  "file": "02-pricing-and-greeks.md",
+  "title": "Pricing and the Greeks",
+  "keyPoints": [
+   "An option's price is a probability-weighted payoff: N(d2) is roughly the chance of finishing ITM, so cheap OTM options already price in their low odds",
+   "Delta is directional exposure (delta x 100 = share-equivalents) and doubles as a rough ITM-probability read; it drifts with spot (gamma) and polarizes toward 0 or 1 near expiry",
+   "ATM gamma explodes into expiration (about 8x from 60 DTE to 1 DTE in the worked table) - the convexity engine of 0DTE and weekly trading, paid for with accelerating theta",
+   "Theta is the rent for gamma: a long option only wins if the stock moves more than the roughly 1-standard-deviation daily move implied by IV (breakeven move = sqrt(2|theta|/gamma))",
+   "Short-dated options are gamma instruments, 30-90 DTE options are vega instruments: at 90 DTE one IV point covers about 5 days of decay, at 7 DTE less than half a day; rho is ignorable under ~3 months",
+   "Pick strikes by delta, not price: ~0.70-delta for directional conviction (stock replacement), ~0.30-delta for convex low-probability trades sized to lose 100% repeatedly, then attribute every day's P&L with the delta-gamma-theta-vega formula"
+  ],
+  "formulas": [
+   "Call price = S x N(d1) - K x e^(-rT) x N(d2), with N(d2) ~ probability of finishing ITM",
+   "P&L ~ delta x dS + 0.5 x gamma x dS^2 + theta x dt + vega x dIV (per share; x100 per contract)",
+   "Breakeven daily move for long gamma = sqrt(2 x |theta| / gamma) ~ S x IV / sqrt(365)",
+   "Long call breakeven at expiry = strike + premium; share-equivalents = delta x 100 per contract"
+  ]
+ },
+ {
+  "module": 3,
+  "file": "03-volatility.md",
+  "title": "Implied Volatility and Vol Events",
+  "keyPoints": [
+   "IV is a traded price backed out of option prices - the market's forward-looking price of movement, versus backward-looking realized vol; every vol trade bets that future realized will differ from today's implied",
+   "The sqrt-of-time rule converts annualized IV to any horizon; the IV/16 shortcut gives the 1-day expected move (a 1-sigma level exceeded about one day in three)",
+   "IV rank normalizes IV to its 52-week range while IV percentile counts days below today's level; percentile is more robust to spikes, and both only tilt buy-vs-sell premium after checking the event calendar",
+   "Equity skew makes OTM puts trade rich (crash risk, hedging flow, spot-vol correlation), so directional traders should sell the expensive strike inside spreads rather than buy it outright",
+   "Earnings IV crush means you can be right on direction and still lose: a worked $100-stock example shows a straddle bought at $9.54 losing 41% on a +5% gap, and an OTM call losing 34% with the stock at its strike",
+   "The variance risk premium makes short vol many-small-wins/rare-catastrophe and long vol steady-bleed/rare-jackpot; sizing off the tail (sellers) and treating each debit as a full-loss candidate (buyers) is what makes either side survivable"
+  ],
+  "formulas": [
+   "1-day expected move = IV / sqrt(252) \u2248 IV / 16; over t trading days: sigma_t = IV x sqrt(t/252)",
+   "IV Rank = (IV_now - 52wk low) / (52wk high - 52wk low) x 100; IV Percentile = % of past-year days with IV below today's",
+   "Expected move \u2248 ATM straddle price \u2248 0.8 x S x sigma x sqrt(T)",
+   "Implied event move = sqrt(IV_front^2 x T - IV_background^2 x T), i.e. the square root of the event-expiry variance minus background variance"
+  ]
+ },
+ {
+  "module": 4,
+  "file": "04-short-term-strategies.md",
+  "title": "Short-Term Strategies (0DTE to ~2 weeks)",
+  "keyPoints": [
+   "Under ~2 weeks to expiry, gamma and theta dominate and vega fades: ATM value decays like sqrt(time), so the last day burns ~8x the daily rent of two weeks out, and edge comes only from timing plus convexity.",
+   "Pick strikes by delta and intent: 0.60-0.75 delta ITM for conviction (breakeven ~1-2% away), 0.20-0.35 delta OTM for convexity bets on outsized moves; always buy more expiry than the thesis needs (~14% extra premium can buy 2.25x the time).",
+   "Short-dated debit verticals trade capped upside for lower cost and muted theta/vega: a 100/105 spread for $1.90 beats the $3.60 naked call everywhere below the $106.70 crossover while risking about half as much.",
+   "0DTE gamma is a chainsaw - the same $4.00 SPX 6025 call can return +900% on a 1% trend day or -100% on a flat chop day - so hard rules apply: max ~0.5% of account per ticket, two full stops ends the day, never average down.",
+   "Earnings long straddles lose even on big moves when the move is inside the implied move (straddle/spot) because of IV crush; directional debit spreads or buying the move after the crush are the defined-risk alternatives, and far-OTM lottos carry ~-33% EV per ticket.",
+   "Exit discipline is the business model: cutting losers at -50% of premium and riding winners to +100% needs only a 33% win rate to break even, versus 80% for traders who snatch +25% winners and ride losers to zero."
+  ],
+  "formulas": [
+   "Debit vertical: max profit = (width - net debit) x 100; max loss = net debit x 100; breakeven = long strike + net debit",
+   "Long call breakeven at expiry = strike + premium; percent return = (exit price - entry price) / entry price",
+   "Implied earnings move ~ ATM straddle price / stock price (e.g., $12 straddle on a $150 stock = +/-8%)",
+   "Breakeven win rate w = L / (G + L); with winners +100% and losers -50%: w = 50/150 = 33.3%"
+  ]
+ },
+ {
+  "module": 5,
+  "file": "05-mid-term-strategies.md",
+  "title": "Mid-Term Strategies (2 weeks to ~3 months)",
+  "keyPoints": [
+   "The 30-90 DTE regime makes vega a first-order risk while theta stays manageable, giving a directional thesis room to breathe",
+   "Debit and credit verticals at the same strikes have identical risk graphs (proven numerically via put-call parity); choose by operational factors like OTM liquidity and assignment risk",
+   "Iron condors price win rate against payoff ratio to roughly zero EV - manage mechanically (close at 50% credit, exit at 2x-credit loss) because high win rate is not low risk",
+   "Mid-dated long straddles/strangles win only if realized move beats the implied move or IV gets bid pre-catalyst; decay follows sqrt(T), so use time stops",
+   "Calendars/diagonals harvest the theta differential and term structure; a PMCC replaces stock at ~20% of the capital but must keep net debit below strike width",
+   "Backspreads buy convex tails with a valley-of-death max loss at the long strike; front-ratios sell that tail with undefined risk; roll only for credit with the thesis intact - otherwise it is denial"
+  ],
+  "formulas": [
+   "Vertical spreads: max profit (debit) = width - debit; max loss (credit) = width - credit; breakeven = long strike + debit (bull call) or short strike - credit (bull put); at same strikes, credit + debit = width",
+   "Iron condor: max loss = wing width - total credit; breakevens = short put - credit and short call + credit; breakeven win rate = max loss / (max profit + max loss)",
+   "ATM straddle ~ 0.8 x S x sigma x sqrt(T); implied move % ~ straddle price / stock price; ATM value decays like sqrt(T) with entry theta ~ V/(2T)",
+   "Call backspread (sell 1 near K1, buy 2 far K2, for credit): max loss = (K2 - K1) - credit at K2 at expiry; upper breakeven = K2 + max loss; PMCC safety rule: net debit < strike width"
+  ]
+ },
+ {
+  "module": 6,
+  "file": "06-leverage-and-risk.md",
+  "title": "Leverage, Position Sizing, and Risk of Ruin",
+  "keyPoints": [
+   "Effective leverage is lambda = delta x spot / option price: a cheap OTM weekly is a 30-50x levered instrument, and its leverage drifts higher as it decays",
+   "Margin is a deposit, not a risk measure: a naked put posting $1,630 of Reg-T margin risks $9,370, and requirements expand exactly when you are losing (the margin spiral)",
+   "Positive EV is not enough - oversized fractional betting turns median outcomes negative even when the arithmetic mean grows (St. Petersburg logic), so bet size can flip the sign of your realized results",
+   "Ruin math is driven by units of risk, not edge: at a 55% win rate, risking 10% per trade carries ~13% lifetime ruin vs ~0.004% at 2%, and a -50% drawdown needs +100% to recover",
+   "Kelly sizing (f* = (bp - q)/b) at quarter-to-half strength justifies the course's 1-5% max-loss-per-trade tiers; short premium must be sized by max loss because small-b Kelly collapses to zero on a 5-point win-rate error",
+   "Blowups (short-vol spikes, meme-squeeze naked calls, martingaling, earnings all-ins) share one root cause - sizing, not thesis - and correlated positions must be capped as one trade via beta-weighted dollar delta"
+  ],
+  "formulas": [
+   "Lambda (effective leverage) = delta x S / option price",
+   "Kelly fraction: f* = (b x p - q) / b, where b = win/loss payoff ratio, q = 1 - p",
+   "Naked put Reg-T margin = 100 x max(20% x S - OTM amount + premium, 10% x strike + premium)",
+   "Recovery gain after drawdown D = D / (1 - D); ruin probability with N units at even money = (q/p)^N"
+  ]
+ },
+ {
+  "module": 7,
+  "file": "07-execution-and-mechanics.md",
+  "title": "Execution, Liquidity, and Market Mechanics",
+  "keyPoints": [
+   "The bid/ask spread is silent bleed: crossing a $0.05 spread on a $0.50 option costs ~10% round trip, and an active trader crossing $0.10-wide markets 240 times a year at 5 lots donates $12,000 - venue choice alone can flip a profitable strategy negative",
+   "Never use market orders on options: default to working the mid and stepping toward the touch, use marketable limits when speed matters, and trigger exits off the underlying's price rather than sparse, stale option prints",
+   "Enter multi-leg structures as one complex order at a net price; legging leaves you unhedged between fills - a $1 adverse move while legging a 150/155 call spread turns a $2.05 fill into $2.45 and cuts max profit 13.6% before the trade starts",
+   "Early assignment is predictable: short ITM calls get assigned the day before ex-dividend when extrinsic < dividend, deep-ITM short puts when extrinsic < interest on the strike, and assignment converts options into full-notional overnight stock positions that trigger margin calls and forced liquidations",
+   "SPX/XSP (European, cash-settled, Section 1256 60/40 in the US) eliminate early assignment, pin risk, and weekend share positions entirely - but watch the AM-settlement trap on standard third-Friday SPX; close anything near the money by ~3:30 pm on expiration day since the OCC auto-exercises at $0.01 ITM and exercise cutoffs run past the close",
+   "PDT requires $25k for 4+ same-day round trips per 5 business days in margin accounts (cash accounts dodge it at the cost of T+1 settled-funds friction), and buying power reduction is not risk: a naked put consuming $1,150 of margin still carries an $8,850 max loss"
+  ],
+  "formulas": [
+   "Round-trip spread cost % = (ask - bid) / mid; annual spread bleed = spread x 100 x contracts per trade x round trips per year",
+   "Early call exercise (day before ex-date) when: extrinsic value < dividend; holder's gain = (dividend - extrinsic) x 100",
+   "Naked short put BPR = 100 x max(20% x spot - OTM amount + premium, 10% x strike + premium)",
+   "Section 1256 blended rate = 0.6 x long-term rate + 0.4 x short-term rate (e.g., 0.6 x 20% + 0.4 x 37% = 26.8%)"
+  ]
+ },
+ {
+  "module": 8,
+  "file": "08-trading-plan-and-psychology.md",
+  "title": "Trading Plan, Metrics, and Psychology",
+  "keyPoints": [
+   "Leverage amplifies behavioral leaks, so aggressive traders need more written process, not less \u2014 hard rules replace in-the-moment willpower",
+   "Expectancy E = p*W - (1-p)*L is the only scoreboard: a 35%-win-rate trader (W=$600, L=$200) makes +$80/trade while a 70%-win-rate trader (W=$120, L=$400) loses -$36/trade",
+   "20 trades proves nothing: a zero-edge coin-flipper posts 12+/20 wins ~25% of the time; track stats per setup and require ~100 trades before performance-based decisions",
+   "Journal every trade and grade process independently of outcome \u2014 the broke-plan-but-won trade is the most dangerous quadrant",
+   "A mechanical tilt protocol (3% daily stop, walk-away rule, next-day half size, 5-loss setup suspension) removes decisions from the tilted brain",
+   "The 90-day roadmap gates size by process: 2 weeks paper, weeks 3-6 one-lot defined-risk at 0.5% max loss, then +25% size steps, capped by per-trade (1.5%) and campaign (3%) risk limits, illustrated by three capstone walkthroughs (0DTE debit spread, earnings iron condor, 90-day call ratio backspread)"
+  ],
+  "formulas": [
+   "E = p*W - (1-p)*L (expectancy per trade); friction reduces it dollar-for-dollar: E_net = E - f",
+   "Profit factor PF = (p*W) / ((1-p)*L); PF > 1 iff E > 0",
+   "Breakeven win rate p* = L / (W + L)",
+   "Standard error of an observed win rate: SE = sqrt(p*(1-p)/n) \u2014 at n=20 the 95% band is roughly +/-22 points"
+  ]
+ }
+];
+const QUIZ = [
+ {
+  "module": 1,
+  "title": "Options Fundamentals",
+  "questions": [
+   {
+    "type": "mc",
+    "q": "A call option on stock ABC is quoted at $4.25. Ignoring commissions, how much cash does it take to buy one contract?",
+    "choices": [
+     "$4.25",
+     "$42.50",
+     "$425.00",
+     "$4,250.00"
+    ],
+    "answer": 2,
+    "explain": "Premiums are quoted per share and one standard contract covers 100 shares, so total cost = 4.25 x 100 = $425."
+   },
+   {
+    "type": "mc",
+    "q": "Which position carries the OBLIGATION to buy 100 shares at the strike if assigned?",
+    "choices": [
+     "Long call",
+     "Long put",
+     "Short call",
+     "Short put"
+    ],
+    "answer": 3,
+    "explain": "A short put has sold someone else the right to sell shares at the strike; if that holder exercises, the short put is assigned and must buy 100 shares at the strike. Longs hold rights, shorts hold obligations, and a short call would be obligated to SELL shares, not buy."
+   },
+   {
+    "type": "mc",
+    "q": "Stock XYZ trades at $72.00. Which of these options is in the money?",
+    "choices": [
+     "The 75 call",
+     "The 70 put",
+     "The 75 put",
+     "The 72 call"
+    ],
+    "answer": 2,
+    "explain": "A put is ITM when the strike is above the stock price: 75 > 72, so the 75 put is ITM by $3.00. The 75 call is OTM (stock below strike), the 70 put is OTM (stock above strike), and the 72 call is at the money."
+   },
+   {
+    "type": "mc",
+    "q": "At the moment of expiration, the extrinsic (time) value of any option is:",
+    "choices": [
+     "Zero - the option is worth intrinsic value only",
+     "Equal to its intrinsic value",
+     "At its maximum for ATM strikes",
+     "Equal to the premium originally paid"
+    ],
+    "answer": 0,
+    "explain": "Extrinsic value is payment for remaining time and volatility. With no time left, it decays to exactly zero, leaving every option worth only max(S-K, 0) for calls or max(K-S, 0) for puts."
+   },
+   {
+    "type": "mc",
+    "q": "Which statement correctly contrasts SPX options with SPY options?",
+    "choices": [
+     "SPX options can be exercised early; SPY options cannot",
+     "SPX options are European-style and cash-settled; SPY options are American-style and deliver shares",
+     "SPY options are cash-settled; SPX options deliver 100 shares of the index",
+     "Both settle in shares, but SPX uses a 1,000 multiplier"
+    ],
+    "answer": 1,
+    "explain": "SPX is a European-style, cash-settled index option: no early exercise, and ITM expiration pays the intrinsic value in cash. SPY is an American-style ETF option: exercisable any time and physically settled with 100 shares."
+   },
+   {
+    "type": "mc",
+    "q": "At expiration, the OCC automatically exercises a long option (absent contrary instructions) when it finishes in the money by at least:",
+    "choices": [
+     "$0.01",
+     "$0.05",
+     "$0.25",
+     "$1.00"
+    ],
+    "answer": 0,
+    "explain": "The auto-exercise threshold is $0.01. Even one cent ITM triggers exercise, which is why traders who don't want shares must close ITM longs (or file do-not-exercise instructions) before the closing bell on expiration day."
+   },
+   {
+    "type": "numeric",
+    "q": "You buy one XYZ 110 put for $4.60 per share. What is your breakeven stock price at expiration? Answer in dollars, to the nearest cent.",
+    "answer": 105.4,
+    "tolerance": 0.01,
+    "unit": "$",
+    "explain": "Long put breakeven = strike - premium = 110 - 4.60 = $105.40. Below that price the put's intrinsic value exceeds what you paid."
+   },
+   {
+    "type": "numeric",
+    "q": "You sell one XYZ 105 call and collect $2.80 per share ($280 total). At expiration the stock closes at $109.00. What is your total profit or loss in dollars (use a negative number for a loss, rounded to the nearest dollar)?",
+    "answer": -120,
+    "tolerance": 0.5,
+    "unit": "$",
+    "explain": "Intrinsic value at expiry = 109 - 105 = $4.00 per share, so the assignment costs you $400. You keep the $280 credit: P&L = 280 - 400 = -$120."
+   }
+  ]
+ },
+ {
+  "module": 2,
+  "title": "Pricing and the Greeks",
+  "questions": [
+   {
+    "type": "mc",
+    "q": "Which Greek measures how fast your delta changes as the underlying stock price moves?",
+    "choices": [
+     "Theta",
+     "Gamma",
+     "Vega",
+     "Rho"
+    ],
+    "answer": 1,
+    "explain": "Gamma is the rate of change of delta per $1 move in the underlying. It is the curvature (convexity) of the option's value, and it is why a long option's directional exposure grows as the trade moves in your favor."
+   },
+   {
+    "type": "mc",
+    "q": "What is the correct sign profile of a plain long put?",
+    "choices": [
+     "Negative delta, positive gamma, negative theta, positive vega",
+     "Negative delta, negative gamma, positive theta, positive vega",
+     "Positive delta, positive gamma, negative theta, negative vega",
+     "Negative delta, positive gamma, positive theta, negative vega"
+    ],
+    "answer": 0,
+    "explain": "All long options, calls and puts, are long gamma, long vega, and short theta (they pay decay). Only delta's sign differs: puts have negative delta (they gain when the stock falls)."
+   },
+   {
+    "type": "mc",
+    "q": "Two calls have the same strike, both at-the-money on the same stock. One expires tomorrow (1 DTE), the other in 60 days. Which statement is true?",
+    "choices": [
+     "The 1-DTE call has higher gamma and a more negative theta per day",
+     "The 1-DTE call has higher vega than the 60-DTE call",
+     "The 60-DTE call has higher gamma because it costs more",
+     "Gamma and theta are the same because the strike is the same"
+    ],
+    "answer": 0,
+    "explain": "ATM gamma concentrates as expiration approaches (delta must travel its full 0-to-1 range over a tiny price window), and theta accelerates in step because gamma and theta are two sides of the same trade. Vega works the other way: it grows with time to expiry, so the 60-DTE call has the larger vega."
+   },
+   {
+    "type": "mc",
+    "q": "A call is quoted with a delta of 0.25. Using the standard trader shorthand, what does that tell you?",
+    "choices": [
+     "The option's price will rise $25 if the stock rises $1",
+     "The option has roughly a 25% chance of expiring in-the-money, and one contract behaves like about 25 shares",
+     "The option is guaranteed to lose 75% of its value",
+     "The stock must rise 25% for the option to break even"
+    ],
+    "answer": 1,
+    "explain": "Delta doubles as a rough probability-of-expiring-ITM reading (the exact model probability is N(d2), slightly below call delta) and as share-equivalence: delta x 100 = about 25 shares of directional exposure per contract. It says nothing certain about final P&L, and breakeven depends on strike plus premium, not delta."
+   },
+   {
+    "type": "mc",
+    "q": "You buy a call the day before earnings. The stock rises 2% after the report, yet your call loses value. What is the most likely explanation?",
+    "choices": [
+     "The exchange repriced the strike after the announcement",
+     "Rho losses from an overnight interest-rate move",
+     "The post-earnings implied volatility crush (vega loss) plus a day of theta outweighed the delta and gamma gains",
+     "The contract multiplier changed from 100 to 10"
+    ],
+    "answer": 2,
+    "explain": "Long options are long vega. IV is typically bid up before earnings and collapses right after; that vega loss, plus a day of decay, can exceed the gain from a modest favorable move. Decomposing the day with delta x move + 0.5 x gamma x move^2 + theta + vega x IV-change shows exactly where the money went."
+   },
+   {
+    "type": "mc",
+    "q": "Why do traders holding options for hours to a few months generally ignore rho?",
+    "choices": [
+     "Rho only applies to index options",
+     "Rho is exactly zero for all calls",
+     "Brokers do not publish rho, so it cannot be managed",
+     "Rho scales with time to expiry and rates move slowly, so for short-dated options a realistic rate change is worth only a dollar or two per contract"
+    ],
+    "answer": 3,
+    "explain": "A 30-DTE ATM call on a $100 stock has rho of only about $0.04 per share per full percentage point of rates, so a realistic 0.25% repricing is worth roughly $1 per contract. That is noise next to daily gamma, theta, and vega swings. Rho matters for LEAPS and large institutional books, not for a 0-to-90-day trade."
+   },
+   {
+    "type": "numeric",
+    "q": "A call has delta 0.55 and gamma 0.06 (both per share). The stock rises $3.00. Using the delta-gamma approximation, what is the P&L for one contract (multiplier 100)? Answer in dollars, rounded to the nearest dollar.",
+    "answer": 192,
+    "tolerance": 1,
+    "unit": "$",
+    "explain": "Delta term: 0.55 x 3.00 = 1.65 per share. Gamma term: 0.5 x 0.06 x 3.00^2 = 0.5 x 0.06 x 9 = 0.27 per share. Total 1.65 + 0.27 = 1.92 per share, times 100 = $192. The gamma term adds about 16% on top of the pure-delta estimate: that is convexity working for the long holder."
+   },
+   {
+    "type": "numeric",
+    "q": "You buy one 100-strike call for a premium of $4.20 per share. Ignoring commissions, at what stock price at expiration do you break even? Answer in dollars, to the nearest cent.",
+    "answer": 104.2,
+    "tolerance": 0.01,
+    "unit": "$",
+    "explain": "Long call breakeven at expiration = strike + premium = 100 + 4.20 = $104.20. Below the strike you lose the full $420 paid; between 100 and 104.20 the intrinsic value recovers only part of the premium; above 104.20 every additional dollar in the stock is $100 of profit per contract."
+   }
+  ]
+ },
+ {
+  "module": 3,
+  "title": "Implied Volatility and Vol Events",
+  "questions": [
+   {
+    "type": "mc",
+    "q": "Which statement best describes implied volatility (IV)?",
+    "choices": [
+     "The standard deviation of the stock's returns over the past year",
+     "The volatility number backed out of current option prices - the market's traded price for future movement",
+     "A guaranteed forecast of how much the stock will move before expiration",
+     "The ratio of an option's price to the stock's price"
+    ],
+    "answer": 1,
+    "explain": "IV is found by inverting the pricing model: it is the volatility that reproduces the option's market price. It is forward-looking and set by supply and demand, so it is a price (which can be wrong), not a measurement of the past and not a guarantee."
+   },
+   {
+    "type": "mc",
+    "q": "The rule of thumb '1-day expected move = IV / 16' works because:",
+    "choices": [
+     "There are 16 trading hours in two market days",
+     "Volatility scales with the square root of time and sqrt(252 trading days) is about 15.9",
+     "Options lose 1/16 of their value per day",
+     "The VIX is calibrated so that 16 is its long-run average"
+    ],
+    "answer": 1,
+    "explain": "Variance scales linearly with time, so volatility scales with sqrt(time). Converting annualized IV to one trading day divides by sqrt(252) = 15.87, which rounds to 16."
+   },
+   {
+    "type": "mc",
+    "q": "A stock shows IV rank of 35 but IV percentile of 92. What most likely explains the gap?",
+    "choices": [
+     "The data vendor made an error - the two must always be close",
+     "A brief extreme IV spike set a very high 52-week high, stretching the range that IV rank uses, while IV was actually below today's level on 92% of days",
+     "The stock's realized volatility is higher than its implied volatility",
+     "IV rank uses calendar days while IV percentile uses trading days"
+    ],
+    "answer": 1,
+    "explain": "IV rank measures position within the 52-week high-low range, so one outlier spike at the high drags rank down for the rest of the year. IV percentile counts the fraction of days IV was below today's level, so it reflects the whole distribution. When they disagree, percentile is usually the more honest reading."
+   },
+   {
+    "type": "mc",
+    "q": "In equity index options, out-of-the-money puts typically trade at higher implied volatility than equidistant out-of-the-money calls because:",
+    "choices": [
+     "Puts have more time value than calls at the same distance from spot",
+     "Market makers are forbidden from selling puts below the ATM volatility",
+     "Crash risk and persistent institutional put-hedging demand bid up downside strikes, while call overwriting supplies the upside",
+     "Puts expire earlier in the day than calls"
+    ],
+    "answer": 2,
+    "explain": "Equity indexes gap down harder than up, institutions systematically buy OTM puts for protection and sell OTM calls in overwriting programs, and IV rises when spot falls (spot-vol correlation). All three effects make downside strikes trade rich - the equity skew."
+   },
+   {
+    "type": "mc",
+    "q": "The IV term structure on an index flips from contango into backwardation (front-month IV above back-month IV). This most commonly signals:",
+    "choices": [
+     "Near-term stress or a known imminent event, with vol expected to normalize afterward",
+     "That long-dated options have become free of time decay",
+     "A calm market where premium selling is safest",
+     "That the exchange has raised margin requirements"
+    ],
+    "answer": 0,
+    "explain": "Backwardation means the market is paying up for immediate movement relative to later movement - a crisis in progress or a near-term catalyst - and expects vol to mean-revert once it passes. It is one of the cleanest regime warnings available."
+   },
+   {
+    "type": "mc",
+    "q": "Which best describes the P&L profile of systematically SELLING index volatility to harvest the variance risk premium?",
+    "choices": [
+     "Many small losses with occasional huge wins",
+     "Symmetric wins and losses around zero",
+     "Many small wins with rare, potentially catastrophic losses",
+     "Steady profits with no tail risk as long as positions are delta-hedged"
+    ],
+    "answer": 2,
+    "explain": "Implied vol exceeds realized vol on average, so vol sellers win most of the time - but the premium is compensation for crash insurance, and the rare losses cluster in market crises and can erase years of gains. Negative skew is the defining feature, and delta-hedging does not remove the gap/vol tail."
+   },
+   {
+    "type": "numeric",
+    "q": "A stock trades at $64.00 with annualized IV of 32%. Using the IV/16 approximation, what is the 1-day expected move in dollars? Round to the nearest cent.",
+    "answer": 1.28,
+    "tolerance": 0.02,
+    "unit": "$",
+    "explain": "Daily move = IV/16 = 32%/16 = 2% per day. $64.00 x 0.02 = $1.28."
+   },
+   {
+    "type": "numeric",
+    "q": "A stock trades at $150.00 with annualized IV of 48%. Using the square-root-of-time rule with 252 trading days per year, what is the 1-standard-deviation expected move in dollars over the next 4 trading days? Round to the nearest cent.",
+    "answer": 9.07,
+    "tolerance": 0.1,
+    "unit": "$",
+    "explain": "sigma_4d = 0.48 x sqrt(4/252) = 0.48 x 0.12599 = 0.060474. Move = $150 x 0.060474 = $9.07."
+   }
+  ]
+ },
+ {
+  "module": 4,
+  "title": "Short-Term Strategies (0DTE to ~2 weeks)",
+  "questions": [
+   {
+    "type": "mc",
+    "q": "In the 0-14 DTE regime, which pair of Greeks dominates a long option's daily P&L, with vega fading to a minor role?",
+    "choices": [
+     "Gamma and theta",
+     "Vega and rho",
+     "Delta and rho",
+     "Theta and vega"
+    ],
+    "answer": 0,
+    "explain": "Short-dated ATM options have exploding gamma (delta travels its whole range over a small price window) and accelerating theta (value decays roughly with the square root of time remaining, so the last days burn fastest). Vega shrinks with sqrt(T), so ordinary day-to-day IV changes matter far less than they do at 60-90 DTE - the exception is holding across a scheduled vol event like earnings."
+   },
+   {
+    "type": "mc",
+    "q": "You have high conviction that a stock breaking out today will rise about 5% within a week. Following this module's strike-selection guidance, which option do you buy?",
+    "choices": [
+     "A 0.05-delta far-OTM weekly, because it is cheapest",
+     "An ITM call with delta around 0.60-0.75",
+     "A deep-ITM call with delta 0.99, because it cannot lose",
+     "An OTM call with delta around 0.10, for maximum leverage"
+    ],
+    "answer": 1,
+    "explain": "Conviction trades belong in the 0.60-0.75 delta band: mostly intrinsic value, modest extrinsic burn, and a breakeven barely above spot, so a modest move already profits. The 0.20-0.35 delta band is for convexity bets on outsized moves and usually expires worthless; 0.05-0.10 delta is lotto territory; 0.99 delta still loses the full premium if the stock falls and gives up most of the leverage you came for."
+   },
+   {
+    "type": "mc",
+    "q": "Compared with holding a naked long call on the same view, what does a short-dated call debit vertical give up, and what does it get in return?",
+    "choices": [
+     "It gives up defined risk in exchange for unlimited profit",
+     "It gives up all directional exposure in exchange for positive theta",
+     "It gives up profit above the short strike in exchange for lower cost and much smaller theta and IV-crush exposure",
+     "It gives up liquidity in exchange for a lower breakeven only"
+    ],
+    "answer": 2,
+    "explain": "The short leg caps the payoff at the spread width, so everything above the short strike is surrendered. In exchange the debit (max loss) shrinks, the breakeven drops, and the short leg offsets most of the long leg's theta and vega - which is exactly what you want when tenors are short or IV is elevated. If the thesis is a huge move, don't cap it; if the thesis is a defined target, the spread usually wins the realistic range."
+   },
+   {
+    "type": "mc",
+    "q": "A stock's at-the-money straddle expiring right after earnings costs $9 with the stock at $100. The stock moves +6% on the report. What most likely happens to the straddle buyer, and why?",
+    "choices": [
+     "They profit about 6%, matching the stock's move",
+     "They lose money: the +6% move is inside the ~9% implied move, and the post-earnings IV crush strips extrinsic value from both legs",
+     "They profit because any move beats a straddle's breakeven",
+     "They lose only if the stock also moves after the open"
+    ],
+    "answer": 1,
+    "explain": "Straddle cost divided by spot approximates the implied move: 9/100 = about 9%. A 6% move is inside what was already priced, and when IV collapses after the report both legs lose their event premium, so the straddle typically marks below the $9 paid despite the big move. The bet is movement BEYOND the implied move, not movement itself. Defined-risk alternatives: a directional debit vertical (the short leg absorbs most of the crush) or buying the move after the crush at reset IV."
+   },
+   {
+    "type": "mc",
+    "q": "According to this module's hard sizing rules, what is the most a single long 0DTE ticket should risk, and what should you do after two full stop-outs in one day?",
+    "choices": [
+     "Up to 5% per ticket; double the next position to recover",
+     "Up to 2% per ticket; switch to selling premium for the rest of the day",
+     "No fixed limit if conviction is high; keep trading until flat on the day",
+     "About 0.5% of the account per ticket; stop trading for the day"
+    ],
+    "answer": 3,
+    "explain": "Long 0DTE tickets frequently go to zero - roughly 70-85% of far-OTM buys lose even with active exits - so each ticket is capped near 0.5% of the account (about 1% across all simultaneous 0DTE risk), and two full losers end the trading day. The daily stop exists because the third trade after two quick losses is usually a tilt trade, and tilt, not gamma, is the real account-killer."
+   },
+   {
+    "type": "mc",
+    "q": "You are long a 6-DTE call bought for a specific catalyst. The catalyst passed yesterday with no move; the option is down 40% and the chart looks 'fine.' What does this module say to do?",
+    "choices": [
+     "Exit now: the thesis is dead and accelerating theta punishes waiting, so this is a textbook time-stop",
+     "Hold to the -50% price stop, since only price stops matter",
+     "Average down to lower your cost basis while the chart is intact",
+     "Roll to a lower strike in the same expiry to add delta"
+    ],
+    "answer": 0,
+    "explain": "Short-dated longs need two stops: a price stop on the premium AND a time stop on the thesis. When the catalyst fires and nothing happens, the reason for owning that expiry is gone - waiting means paying theta that accelerates every remaining day for a thesis that already failed. Averaging down adds decay to a broken timing bet, and 'the chart looks fine' is a stock argument, not an options argument: stock has no deadline, your contract does."
+   },
+   {
+    "type": "numeric",
+    "q": "You buy a 100/105 call debit vertical for a net debit of $1.75 per share (contract multiplier 100). What is the maximum profit for one spread, in dollars, at expiration? Round to the nearest dollar.",
+    "answer": 325,
+    "tolerance": 0.5,
+    "unit": "$",
+    "explain": "Max profit = (width - debit) x 100 = (5.00 - 1.75) x 100 = $325, achieved with the stock at or above 105 at expiration. Max loss is the debit, $175 (stock at or below 100), and the expiry breakeven is 100 + 1.75 = $101.75. As a return, 3.25/1.75 is about +186% at max."
+   },
+   {
+    "type": "numeric",
+    "q": "In the morning you buy one 0DTE SPX 6025 call for $4.00 (SPX multiplier 100). SPX settles at 6060 at the close. What is your P&L for the contract at expiration, in dollars? Round to the nearest dollar.",
+    "answer": 3100,
+    "tolerance": 1,
+    "unit": "$",
+    "explain": "Settlement value = max(6060 - 6025, 0) = 35.00 per share. P&L = (35.00 - 4.00) x 100 = +$3,100, a +775% return on a roughly 0.6% index move - 0DTE gamma converting a small underlying move into a multi-x option return. Had SPX settled anywhere below 6025, the same contract would have lost the full $400."
+   }
+  ]
+ },
+ {
+  "module": 5,
+  "title": "Mid-Term Strategies (2 weeks to ~3 months)",
+  "questions": [
+   {
+    "type": "mc",
+    "q": "What most distinguishes the mid-dated regime (roughly 30-90 DTE) from the 0DTE-to-2-week regime?",
+    "choices": [
+     "Theta becomes the dominant Greek and vega becomes negligible",
+     "Vega becomes a first-order risk while theta decay is slower and more manageable",
+     "Gamma is at its maximum at 60 DTE",
+     "Options stop responding to implied volatility changes after 30 DTE"
+    ],
+    "answer": 1,
+    "explain": "Vega scales roughly with sqrt(T), so 60-day options carry large IV exposure, while ATM time decay per day is much slower than in the final two weeks. Gamma, by contrast, is highest near expiry, not at 60 DTE. Mid-dated trades are always partly volatility trades."
+   },
+   {
+    "type": "mc",
+    "q": "A 90/95 bull put spread (same expiry) is sold for a $1.60 credit. Ignoring rates and fees, roughly what should the 90/95 bull call spread at the same strikes and expiry cost as a debit?",
+    "choices": [
+     "$1.60",
+     "$3.40",
+     "$5.00",
+     "$6.60"
+    ],
+    "answer": 1,
+    "explain": "The two structures have identical payoff graphs by put-call parity, so credit + debit must equal the width: debit = 5.00 - 1.60 = $3.40. Both then show max profit $160 (the put spread's credit; for the call spread, width minus debit = 5.00 - 3.40 = $1.60), max loss $340, and the same breakeven of 90 + 3.40 = 95 - 1.60 = $93.40."
+   },
+   {
+    "type": "mc",
+    "q": "You sold a 45-DTE iron condor for a $2.40 credit. Which pair of management rules matches the standard mechanical approach taught in this module?",
+    "choices": [
+     "Take profit by buying it back at $1.20, and cut the loss if the mark reaches $7.20",
+     "Hold to expiry for the full credit, and never close early at a loss",
+     "Take profit at 90% of the credit, and stop out if the loss reaches 10x the credit",
+     "Add a second condor at double size whenever the first one is tested"
+    ],
+    "answer": 0,
+    "explain": "Close at 50% of credit: buy back at 2.40 x 0.5 = $1.20 for a $120 gain. Exit at a loss of 2x the credit (2 x $2.40 = $4.80 loss), which means the condor marks at 2.40 + 4.80 = $7.20. Holding for the last pennies through gamma week and martingaling into tested positions are how condor accounts die."
+   },
+   {
+    "type": "mc",
+    "q": "At expiration, where does a call backspread (sell 1 lower-strike call, buy 2 higher-strike calls, opened for a credit) take its maximum loss?",
+    "choices": [
+     "Exactly at the short (lower) strike",
+     "Exactly at the long (higher) strike",
+     "Far below both strikes",
+     "There is no maximum - loss is unlimited to the upside"
+    ],
+    "answer": 1,
+    "explain": "At the long strike, the short call has its maximum intrinsic loss you have not yet offset (the full width against you) while both long calls still expire worthless: max loss = width - credit. Below the short strike you keep the credit, and far above both strikes the two longs give net +1 delta and unlimited profit. The 'valley of death' bottoms exactly at the long strike at expiry."
+   },
+   {
+    "type": "mc",
+    "q": "A long calendar spread (sell 30-DTE 100 call, buy 90-DTE 100 call) is opened with the stock at $100. Which combination describes its main Greek exposures?",
+    "choices": [
+     "Short vega, negative theta, long gamma",
+     "Long vega, positive theta, short gamma near the strike",
+     "Short vega, positive theta, long gamma",
+     "Long vega, negative theta, long gamma"
+    ],
+    "answer": 1,
+    "explain": "The back-month option you own has roughly sqrt(3) = 1.7x the front option's vega, so the position is net long vega. The front option decays faster, so net theta is positive. The short front option dominates gamma near the strike, so the position is short gamma - it wants the stock to sit still while IV holds or rises."
+   },
+   {
+    "type": "mc",
+    "q": "Which of these rolls is the clearest case of denial rather than discipline?",
+    "choices": [
+     "Rolling a tested credit spread out in time at the same strikes for an additional net credit, with the original thesis intact",
+     "Closing a spread at the pre-planned 2x-credit loss and not reopening it",
+     "Paying a net debit to roll a losing spread out and over an upcoming earnings report, doubling the size to get back to even",
+     "Rolling an untested short strike closer to collect more credit, treated and sized as a brand-new trade"
+    ],
+    "answer": 2,
+    "explain": "Paying a debit increases max loss, rolling across a binary event adds a risk you would not otherwise take, and doubling size to recover a loss is martingale behavior. Rolling for a credit with the thesis intact reduces max loss and improves the breakeven; taking a planned stop is discipline by definition."
+   },
+   {
+    "type": "numeric",
+    "q": "You buy one 100/110 bull call spread (buy the 100 call, sell the 110 call, same expiry) for a net debit of $4.20 per share. With the standard 100 multiplier, what is your maximum profit in dollars for the one-lot? Round to the nearest dollar.",
+    "answer": 580,
+    "tolerance": 1,
+    "unit": "$",
+    "explain": "Max profit per share = width - debit = (110 - 100) - 4.20 = $5.80, reached at or above $110 at expiry. Per contract spread: 5.80 x 100 = $580. Max loss is the $420 debit and breakeven is 100 + 4.20 = $104.20."
+   },
+   {
+    "type": "numeric",
+    "q": "With the stock at $105 you sell an iron condor: short 95 put, long 90 put, short 115 call, long 120 call, all same expiry, for a total credit of $1.70 per share. What is the UPPER breakeven stock price at expiration, in dollars to the cent?",
+    "answer": 116.7,
+    "tolerance": 0.01,
+    "unit": "$",
+    "explain": "Upper breakeven = short call strike + total credit = 115 + 1.70 = $116.70. Above that, losses on the call spread exceed the credit collected. The lower breakeven is 95 - 1.70 = $93.30, and max loss is 5.00 - 1.70 = $3.30 per share ($330)."
+   }
+  ]
+ },
+ {
+  "module": 6,
+  "title": "Leverage, Position Sizing, and Risk of Ruin",
+  "questions": [
+   {
+    "type": "mc",
+    "q": "An option has lambda (effective leverage) of 12. What does that number tell you?",
+    "choices": [
+     "The contract's notional value is 12 times your account equity",
+     "A 1% move in the underlying moves the option price by roughly 12%",
+     "You can buy 12 contracts per $1,000 of margin",
+     "The option's gamma is 12 times its theta"
+    ],
+    "answer": 1,
+    "explain": "Lambda = delta x spot / option price is an elasticity: the approximate percentage change in the option for a 1% change in the underlying. It is the honest measure of leverage, since the option only participates in the stock's move through its delta. It holds only locally - gamma changes it as the stock moves, and lambda drifts higher as an OTM option decays."
+   },
+   {
+    "type": "mc",
+    "q": "Stock at $100. Which position has the HIGHEST effective leverage (lambda)?",
+    "choices": [
+     "60-DTE 90-strike call at $11.20 with delta 0.85",
+     "30-DTE 100-strike call at $2.80 with delta 0.52",
+     "5-DTE 105-strike call at $0.30 with delta 0.15",
+     "100 shares of the stock itself"
+    ],
+    "answer": 2,
+    "explain": "Compute lambda = delta x 100 / price for each: deep ITM = 85/11.20 = 7.6x; ATM = 52/2.80 = 18.6x; OTM weekly = 15/0.30 = 50.0x; stock = 1x. Cheap short-dated OTM options carry the most leverage per premium dollar - which is why they need the smallest position sizes, not the largest."
+   },
+   {
+    "type": "mc",
+    "q": "A trader has a genuinely positive-EV strategy but risks 40% of the account on every trade. What does the math say about the most likely long-run outcome?",
+    "choices": [
+     "The account compounds at the strategy's arithmetic EV rate",
+     "The median account equity shrinks toward zero, because expected log growth is negative even though EV is positive",
+     "Position size cannot change the outcome as long as EV is positive",
+     "Variance decreases as the bet size increases, stabilizing returns"
+    ],
+    "answer": 1,
+    "explain": "A compounding account experiences geometric (log) growth, not the arithmetic average. Past a threshold bet size, g = p*ln(1+f*b) + q*ln(1-f) turns negative even when p*W - q*L > 0. The arithmetic mean stays positive because it is carried by a tiny fraction of lucky paths (the St. Petersburg effect), while the typical path is ruined. Oversizing flips the sign of your realized outcome."
+   },
+   {
+    "type": "mc",
+    "q": "After a 60% drawdown, what percentage gain on remaining equity is required just to get back to breakeven?",
+    "choices": [
+     "+60%",
+     "+100%",
+     "+150%",
+     "+233%"
+    ],
+    "answer": 2,
+    "explain": "Required gain = D / (1 - D) = 0.60 / 0.40 = 1.50, i.e. +150%. Recovery requirements grow nonlinearly with drawdown depth (-50% needs +100%, -90% needs +900%), which is why hard loss limits and drawdown-triggered size reductions defend the account before the math becomes hopeless."
+   },
+   {
+    "type": "mc",
+    "q": "A credit spread wins $1.00 with an estimated 85% probability and otherwise loses $4.00, so full Kelly gives f* = 25% of bankroll. Why do disciplined traders size short premium at a small fraction of this?",
+    "choices": [
+     "The Kelly criterion is only valid for long option positions",
+     "With a small payoff ratio b, f* is hypersensitive to the win-rate estimate - if true p is 0.80 instead of 0.85, f* drops to zero - and real tail losses can exceed the modeled loss",
+     "Broker margin requirements make a 25% allocation impossible",
+     "Because 25% is actually below the growth-optimal size for high-win-rate trades"
+    ],
+    "answer": 1,
+    "explain": "With b = 0.25: f* = (0.25 x 0.85 - 0.15) / 0.25 = 25%, but at p = 0.80, f* = (0.20 - 0.20) / 0.25 = 0. A five-point misjudgment of win rate - one volatility regime change - erases the entire edge, and betting above true Kelly destroys growth. Add the fact that short-premium loss tails in vol spikes can exceed modeled losses, and quarter Kelly (or the 1-5% max-loss tiers) is the standard."
+   },
+   {
+    "type": "mc",
+    "q": "A trader holds bullish option positions on five different large-cap tech names, each sized at 2% max loss, and calls the book diversified. What is the risk-management reality?",
+    "choices": [
+     "The book is well diversified because it holds five different underlyings",
+     "It is effectively a single ~10% bet on one factor, because correlations among these names rise toward 1 in a selloff",
+     "Total risk is under 2% because the positions hedge each other",
+     "The book is safe as long as the positions use different expiration dates"
+    ],
+    "answer": 1,
+    "explain": "Correlated positions fail together: in a risk-off move, large-cap tech trades like one asset, so five 2% bullish bets are one 10% bet on 'tech/index up.' The fixes are a cap on aggregate max loss per correlated cluster and a beta-weighted dollar-delta limit, which converts every position into index-equivalent exposure and exposes the concentration. Different expiries do not remove the shared factor risk."
+   },
+   {
+    "type": "numeric",
+    "q": "A stock trades at $200. A call option on it costs $4.00 and has a delta of 0.36. Compute the option's effective leverage, lambda (in x, rounded to one decimal).",
+    "answer": 18.0,
+    "tolerance": 0.1,
+    "unit": "x",
+    "explain": "Lambda = delta x spot / option price = 0.36 x 200 / 4.00 = 72 / 4.00 = 18.0x. A 1% move in the stock moves this option by roughly 18%."
+   },
+   {
+    "type": "numeric",
+    "q": "Stock at $120. You sell one naked 110-strike put for $2.00 (contract multiplier 100). Reg-T initial margin is the GREATER of (20% of the underlying price - OTM amount + premium) or (10% of the strike + premium), times 100. Compute the margin requirement in dollars (whole number).",
+    "answer": 1600,
+    "tolerance": 1,
+    "unit": "$",
+    "explain": "Leg 1: 0.20 x 120 - 10.00 + 2.00 = 24 - 10 + 2 = $16.00 per share -> $1,600. Leg 2: 0.10 x 110 + 2.00 = $13.00 per share -> $1,300. The requirement is the greater: $1,600. Note the max loss (stock to zero) is (110 - 2.00) x 100 = $10,800 - nearly 7x the margin - which is why short premium is sized by max loss, never by margin."
+   }
+  ]
+ },
+ {
+  "module": 7,
+  "title": "Execution, Liquidity, and Market Mechanics",
+  "questions": [
+   {
+    "type": "mc",
+    "q": "Which of these bid/ask spreads imposes the LARGEST round-trip cost as a percentage of the option's mid price?",
+    "choices": [
+     "$0.02 spread on a $2.00 option",
+     "$0.05 spread on a $0.50 option",
+     "$0.10 spread on a $4.00 option",
+     "$0.30 spread on a $15.00 option"
+    ],
+    "answer": 1,
+    "explain": "Crossing the spread on both entry and exit costs one full spread relative to mid. As a percentage of mid: 0.05/0.50 = 10%, versus 0.02/2.00 = 1%, 0.10/4.00 = 2.5%, and 0.30/15.00 = 2%. Cheap OTM options are structurally the most expensive to trade because the spread is huge relative to the premium - the option must move ~10% in your favor just to cover friction."
+   },
+   {
+    "type": "mc",
+    "q": "You need to enter an options position immediately on a fast-moving momentum signal. The quote is $2.40 bid / $2.50 ask. What is the correct order?",
+    "choices": [
+     "A market order, since speed matters most",
+     "A buy limit at $2.50 (or a cent above) - a marketable limit",
+     "A buy stop at $2.55 to confirm the momentum first",
+     "A buy limit at $2.40 and wait for the market to come to you"
+    ],
+    "answer": 1,
+    "explain": "A marketable limit priced at or just through the ask fills immediately against displayed liquidity, exactly like a market order, but can never fill worse than your stated price. Market orders on options are a blank check into a thin, flickering book. Bidding $2.40 gives no immediacy at all, and stop orders on options trigger off sparse, unreliable option prints."
+   },
+   {
+    "type": "mc",
+    "q": "You are short an in-the-money American-style call. Under what condition should you expect early assignment tomorrow morning?",
+    "choices": [
+     "The stock goes ex-dividend tomorrow and the call's extrinsic value is less than the dividend",
+     "The call's delta has risen above 0.50",
+     "Implied volatility on the option has spiked",
+     "The stock goes ex-dividend tomorrow and the call's extrinsic value is greater than the dividend"
+    ],
+    "answer": 0,
+    "explain": "Exercising a call forfeits its remaining extrinsic value; the one prize worth that forfeit is an imminent dividend. When extrinsic < dividend on the last day before the ex-date, a holder nets (dividend - extrinsic) per share by exercising, so rational holders do - and you get assigned, waking up short shares and owing the dividend. High delta or high IV alone never makes early exercise rational."
+   },
+   {
+    "type": "mc",
+    "q": "Which statement about SPX options (versus SPY options) is correct?",
+    "choices": [
+     "SPX options are American-style, so early assignment risk is higher than on SPY",
+     "SPX options deliver 100 SPY shares if they finish in the money",
+     "SPX options are European-style and cash-settled, so they can never be assigned early and never leave you with a share position",
+     "SPX options are exempt from the pattern day trader rule"
+    ],
+    "answer": 2,
+    "explain": "SPX is a European-style, cash-settled index option: no exercise before expiration is possible, and an ITM finish pays intrinsic value in cash - no shares, no pin risk, no dividend risk. (For US taxpayers they also get Section 1256 60/40 treatment - a tax feature, not an exercise feature.) PDT applies to day trades in any option, SPX included."
+   },
+   {
+    "type": "mc",
+    "q": "Your long call finishes expiration Friday with the stock $0.01 above the strike, and you give your broker no instructions. What happens?",
+    "choices": [
+     "It expires worthless because it is inside the $0.05 minimum threshold",
+     "It is automatically exercised by the OCC, and you own 100 shares per contract at the strike",
+     "It is cash-settled for $1 per contract",
+     "The broker always sells it at the closing bid on your behalf"
+    ],
+    "answer": 1,
+    "explain": "The OCC auto-exercises any option finishing $0.01 or more in the money (exercise by exception) unless a do-not-exercise instruction is filed. You now hold a full-notional stock position over the weekend to capture one cent of intrinsic - and if your account cannot support the shares, the broker's risk desk resolves it on its terms, not yours. Manage your own expirations: close or file DNE before the cutoff."
+   },
+   {
+    "type": "mc",
+    "q": "Which trader is at risk of being flagged as a Pattern Day Trader?",
+    "choices": [
+     "A cash-account trader who does one 0DTE round trip every single day",
+     "A margin-account trader with $40,000 in equity who day-trades ten times a week",
+     "A margin-account trader with $15,000 in equity who makes 4 same-day option round trips within 5 business days",
+     "A margin-account trader who buys options on Monday and sells them on Tuesday, every week"
+    ],
+    "answer": 2,
+    "explain": "PDT is a margin-account rule: 4 or more day trades within 5 rolling business days (when they exceed 6% of trades) triggers the flag, and accounts below $25,000 get restricted. Cash accounts are exempt (they face T+1 settlement friction instead), a $40k account exceeds the $25k minimum so the flag has no bite, and overnight holds are not day trades at all."
+   },
+   {
+    "type": "numeric",
+    "q": "An active trader always crosses a $0.06-wide bid/ask spread on both entry and exit (paying one full spread per round trip), trades 4 contracts per trade with the standard 100 multiplier, and makes 150 round trips per year. What is the total annual spread cost in dollars? Round to the nearest dollar.",
+    "answer": 3600,
+    "tolerance": 1,
+    "unit": "$",
+    "explain": "Round-trip cost per contract = 0.06 x 100 = $6. Per trade: 6 x 4 = $24. Per year: 24 x 150 = $3,600 - pure friction that never appears as a losing trade, only as every trade being slightly worse. Working the mid and capturing half the spread would cut it to $1,800."
+   },
+   {
+    "type": "numeric",
+    "q": "In a margin account, a stock trades at $80 and you sell one naked 75-strike put for a $1.20 premium. The buying power reduction per contract is 100 times the greater of (20% of the stock price, minus the out-of-the-money amount, plus the premium) or (10% of the strike price, plus the premium). What is the buying power reduction in dollars? Round to the nearest dollar.",
+    "answer": 1220,
+    "tolerance": 1,
+    "unit": "$",
+    "explain": "Formula A: 0.20 x 80 - (80 - 75) + 1.20 = 16 - 5 + 1.20 = 12.20 per share, or $1,220. Formula B: 0.10 x 75 + 1.20 = 8.70 per share, or $870. BPR = the greater = $1,220. Note the max loss is 75 - 1.20 = $73.80 per share ($7,380) if the stock goes to zero - about 6x the BPR. Size by max loss, never by buying power."
+   }
+  ]
+ },
+ {
+  "module": 8,
+  "title": "Trading Plan, Metrics, and Psychology",
+  "questions": [
+   {
+    "type": "mc",
+    "q": "Which of these traders has POSITIVE expectancy per trade (E = p*W - (1-p)*L)?",
+    "choices": [
+     "30% win rate, average win $500, average loss $150",
+     "75% win rate, average win $80, average loss $300",
+     "50% win rate, average win $200, average loss $220",
+     "60% win rate, average win $100, average loss $180"
+    ],
+    "answer": 0,
+    "explain": "A: E = 0.30 x 500 - 0.70 x 150 = 150 - 105 = +$45. B: 0.75 x 80 - 0.25 x 300 = 60 - 75 = -$15. C: 100 - 110 = -$10. D: 60 - 72 = -$12. Win rate alone tells you nothing - the trader who is wrong 70% of the time is the only profitable one here, because the win/loss size ratio (3.3:1) more than compensates. Breakeven win rate is p* = L/(W+L): trader A only needs 150/650 = 23%."
+   },
+   {
+    "type": "mc",
+    "q": "After 20 live trades you have 13 wins (65%). What is the statistically honest conclusion?",
+    "choices": [
+     "The edge is proven; increase size per the scaling schedule",
+     "Too small a sample - a zero-edge coin-flipper posts 13+ wins in 20 about 13% of the time, so keep size flat and keep collecting data",
+     "The 65% win rate guarantees positive expectancy",
+     "20 trades is enough if they were all the same setup"
+    ],
+    "answer": 1,
+    "explain": "With a true 50% win rate, P(13 or more wins in 20) is about 13% - roughly one no-edge trader in eight shows this record by luck. The standard error of a win rate at n=20 is sqrt(0.25/20) = 11.2 points, so the 95% band is about +/-22 points. Also, win rate alone never guarantees expectancy (choice C confuses the two). Rule of thumb from the module: no setup conclusions before ~50 trades, no performance-justified size increases before ~100."
+   },
+   {
+    "type": "mc",
+    "q": "In the process-vs-outcome grading matrix, which journal entry is the MOST dangerous for a leveraged trader's long-run survival?",
+    "choices": [
+     "Followed the plan and lost money",
+     "Followed the plan and made money",
+     "Broke the plan and lost money",
+     "Broke the plan and made money"
+    ],
+    "answer": 3,
+    "explain": "A rewarded rule violation trains you to repeat the violation - and the repeat comes at larger size with leverage attached. Plan-following losses are just variance (tuition), and plan-breaking losses at least deliver an honest lesson. That is why process grades are assigned independently of P&L: this trade earns a D even though it won."
+   },
+   {
+    "type": "mc",
+    "q": "You hit your daily loss limit at 11:00 AM. What does a properly built tilt protocol require?",
+    "choices": [
+     "Flatten discretionary positions, close the platform, done for the day; return tomorrow at half size",
+     "Switch to half size for the rest of today and keep trading",
+     "Paper trade until 2 PM, then resume live if the paper trades are green",
+     "Sell premium for the rest of the day, since credit trades have a higher win rate"
+    ],
+    "answer": 0,
+    "explain": "The daily stop is a hard, mechanical rule precisely because the tilted brain cannot assess its own impairment - so no same-day resumption at any size, live or 'earned back' via paper. The next-day half-size rule cuts exposure on the day your judgment is statistically worst. Choice D is the classic revenge pattern wearing a strategy costume: higher win rate structures with bigger tail losses are the worst thing to reach for while tilted."
+   },
+   {
+    "type": "mc",
+    "q": "Which pair of things does paper trading systematically FAIL to teach?",
+    "choices": [
+     "Order-entry mechanics and multi-leg ticket construction",
+     "Realistic fills/slippage and real-money emotional control",
+     "How a debit spread's value responds to spot and time",
+     "How to write and maintain a trade journal"
+    ],
+    "answer": 1,
+    "explain": "Paper platforms typically fill at mid or better with no slippage, while live trading crosses real spreads and stops fill wherever the market actually trades - and fake money produces none of the fear that makes discipline hard. Everything else listed is exactly what paper trading IS good for: mechanics, structure behavior, and process rehearsal. That's why paper graduates you to one-lot small size, never directly to full size."
+   },
+   {
+    "type": "mc",
+    "q": "A trader is on an 8-trade win streak and wants to triple position size immediately. What does a sound trading plan say?",
+    "choices": [
+     "Triple size - the streak proves the edge is real",
+     "Double size but only on the best setup",
+     "Size is set by a fixed-fraction formula and changes only at scheduled reviews, in steps of about +25%, with a minimum trade count between steps",
+     "Cut size in half, because a win streak means a loss streak is now due"
+    ],
+    "answer": 2,
+    "explain": "Leverage creep after win streaks is one of the classic failure modes: streaks of 4-8 wins are routine statistical noise for any win rate near 50%, not proof of edge. The counter-rule removes the decision from the euphoric moment - size changes happen only at scheduled (e.g., monthly) reviews, keyed to account size and process gates, in bounded steps. Choice D commits the gambler's fallacy in the other direction: past wins do not make a loss 'due'."
+   },
+   {
+    "type": "numeric",
+    "q": "A trader has a 45% win rate with an average win of $380 and an average loss of $220. What is the expectancy per trade in dollars, using E = p*W - (1-p)*L? Round to the nearest dollar.",
+    "answer": 50,
+    "tolerance": 1,
+    "unit": "$",
+    "explain": "E = 0.45 x 380 - 0.55 x 220 = 171 - 121 = +$50 per trade. Profit factor = 171/121 = 1.41. The breakeven win rate for this payoff shape is 220/(380+220) = 36.7%, so the 45% win rate carries a real cushion - but remember friction reduces E dollar-for-dollar, and a sample under ~100 trades makes all three inputs provisional."
+   },
+   {
+    "type": "numeric",
+    "q": "A trader risks exactly $400 per trade (every loss is a full -$400 stop). The win rate is 40% and winners average 2.2R, i.e. $880. What is the expectancy per trade in dollars? Round to the nearest dollar.",
+    "answer": 112,
+    "tolerance": 1,
+    "unit": "$",
+    "explain": "E = 0.40 x 880 - 0.60 x 400 = 352 - 240 = +$112 per trade, or +0.28R. This is the Trader-A profile from the module: losing 60% of the time while printing money, because the 2.2:1 payoff only requires a breakeven win rate of 400/(880+400) = 31.3%. The psychological price is long losing streaks - at a 60% loss rate, 6 straight losses (0.6^6 = 4.7%) will happen regularly - which is exactly what the sizing cap and daily loss limit are built to survive."
+   }
+  ]
+ }
+];
+
+/* ================= tiny dom helpers ================= */
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  if(attrs) for(const [k,v] of Object.entries(attrs)){
+    if(k==='class') n.className=v;
+    else if(k==='text') n.textContent=v;
+    else if(k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for(const kid of kids){ if(kid!=null) n.appendChild(typeof kid==='string'?document.createTextNode(kid):kid); }
+  return n;
+}
+const SVGNS='http://www.w3.org/2000/svg';
+function svg(tag, attrs, ...kids){
+  const n = document.createElementNS(SVGNS, tag);
+  if(attrs) for(const [k,v] of Object.entries(attrs)) n.setAttribute(k, v);
+  for(const kid of kids){ if(kid!=null) n.appendChild(kid); }
+  return n;
+}
+function fmt(n, dp=2){
+  if(!isFinite(n)) return n>0?'Unlimited':'Unbounded';
+  const s = Math.abs(n)>=1000 ? n.toLocaleString('en-US',{maximumFractionDigits:0}) : n.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+  return s;
+}
+function money(n){ if(!isFinite(n)) return n>0?'Unlimited':'Unbounded'; return (n<0?'−$':'$')+fmt(Math.abs(n), Math.abs(n)>=1000?0:2); }
+
+/* ================= tabs ================= */
+const tabs = document.querySelectorAll('nav [data-view]');
+function show(view){
+  tabs.forEach(b=>b.setAttribute('aria-selected', String(b.dataset.view===view)));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active', s.id==='view-'+view));
+  if(location.hash !== '#'+view) history.replaceState(null,'','#'+view);
+}
+tabs.forEach(b=>b.addEventListener('click', ()=>show(b.dataset.view)));
+if(['#learn','#tools','#quiz','#exam'].includes(location.hash)) show(location.hash.slice(1));
+
+/* ================= Black-Scholes ================= */
+function normCdf(x){
+  const t = 1/(1+0.2316419*Math.abs(x));
+  const d = 0.3989422804014327*Math.exp(-x*x/2);
+  const p = d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+  return x>0 ? 1-p : p;
+}
+function bs(type, S, K, Tyears, sigma, r){
+  if(Tyears<=0 || sigma<=0){
+    const intr = type==='call'?Math.max(S-K,0):Math.max(K-S,0);
+    const delta = type==='call' ? (S>K?1:0) : (S<K?-1:0);
+    return {price:intr, delta, gamma:0, theta:0, vega:0};
+  }
+  const sq = sigma*Math.sqrt(Tyears);
+  const d1 = (Math.log(S/K)+(r+sigma*sigma/2)*Tyears)/sq;
+  const d2 = d1-sq;
+  const pdf = Math.exp(-d1*d1/2)/Math.sqrt(2*Math.PI);
+  const disc = Math.exp(-r*Tyears);
+  let price, delta, theta;
+  if(type==='call'){
+    price = S*normCdf(d1)-K*disc*normCdf(d2);
+    delta = normCdf(d1);
+    theta = (-S*pdf*sigma/(2*Math.sqrt(Tyears)) - r*K*disc*normCdf(d2))/365;
+  } else {
+    price = K*disc*normCdf(-d2)-S*normCdf(-d1);
+    delta = normCdf(d1)-1;
+    theta = (-S*pdf*sigma/(2*Math.sqrt(Tyears)) + r*K*disc*normCdf(-d2))/365;
+  }
+  return {price, delta, gamma:pdf/(S*sq), theta, vega:S*pdf*Math.sqrt(Tyears)/100};
+}
+
+/* ================= shared chart scaffolding ================= */
+function niceStep(span, target){
+  const raw = span/target, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw/mag;
+  return (n<1.5?1:n<3.5?2:n<7.5?5:10)*mag;
+}
+function ticksFor(lo, hi, target){
+  const step = niceStep(hi-lo, target), out=[];
+  for(let v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step) out.push(Math.abs(v)<step*1e-6?0:v);
+  return out;
+}
+// Generic line chart frame. cfg: {series:[{name,color,pts:[[x,y]]}], xLabel, yFmt, yZeroLine, areas, markers, W,H}
+function lineChart(container, cfg){
+  container.textContent='';
+  const W=cfg.W||720, H=cfg.H||340, m={t:16,r:74,b:34,l:56};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  let xlo=Infinity,xhi=-Infinity,ylo=Infinity,yhi=-Infinity;
+  for(const s of cfg.series) for(const [x,y] of s.pts){
+    if(x<xlo)xlo=x; if(x>xhi)xhi=x; if(y<ylo)ylo=y; if(y>yhi)yhi=y;
+  }
+  if(cfg.yZeroLine){ ylo=Math.min(ylo,0); yhi=Math.max(yhi,0); }
+  const pad=(yhi-ylo)*0.08||1; ylo-=pad; yhi+=pad;
+  const X=x=>m.l+(x-xlo)/(xhi-xlo)*iw, Y=y=>m.t+(yhi-y)/(yhi-ylo)*ih;
+  const root = svg('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':cfg.label||'chart'});
+
+  // gridlines + ticks (colors via CSS vars so theme switches re-skin live)
+  for(const t of ticksFor(ylo,yhi,5)){
+    root.appendChild(svg('line',{x1:m.l,x2:m.l+iw,y1:Y(t),y2:Y(t),style:'stroke:var(--grid);stroke-width:1'}));
+    const lbl=svg('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end','font-size':11,style:'fill:var(--muted);font-variant-numeric:tabular-nums'});
+    lbl.textContent=cfg.yFmt?cfg.yFmt(t):fmt(t,0); root.appendChild(lbl);
+  }
+  for(const t of ticksFor(xlo,xhi,6)){
+    const lbl=svg('text',{x:X(t),y:H-10,'text-anchor':'middle','font-size':11,style:'fill:var(--muted);font-variant-numeric:tabular-nums'});
+    lbl.textContent=fmt(t,0); root.appendChild(lbl);
+  }
+  // zero baseline
+  if(cfg.yZeroLine && ylo<0 && yhi>0)
+    root.appendChild(svg('line',{x1:m.l,x2:m.l+iw,y1:Y(0),y2:Y(0),style:'stroke:var(--axis);stroke-width:1.5'}));
+
+  // profit/loss washes (payoff): area between series 0 and zero, clipped above/below
+  if(cfg.plWash && cfg.series[0]){
+    const pts=cfg.series[0].pts;
+    let d=`M ${X(pts[0][0])} ${Y(0)}`;
+    for(const [x,y] of pts) d+=` L ${X(x)} ${Y(y)}`;
+    d+=` L ${X(pts[pts.length-1][0])} ${Y(0)} Z`;
+    const y0=Y(0);
+    const defs=svg('defs',null,
+      svg('clipPath',{id:'clip-up'}, svg('rect',{x:0,y:0,width:W,height:y0})),
+      svg('clipPath',{id:'clip-dn'}, svg('rect',{x:0,y:y0,width:W,height:H-y0})));
+    root.appendChild(defs);
+    root.appendChild(svg('path',{d,'clip-path':'url(#clip-up)',style:'fill:var(--profit-mark);fill-opacity:.10'}));
+    root.appendChild(svg('path',{d,'clip-path':'url(#clip-dn)',style:'fill:var(--loss);fill-opacity:.10'}));
+  }
+
+  // series lines
+  cfg.series.forEach((s,i)=>{
+    let d='';
+    s.pts.forEach(([x,y],j)=>{ d+=(j?' L ':'M ')+X(x)+' '+Y(y); });
+    root.appendChild(svg('path',{d,fill:'none','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round',
+      'stroke-dasharray':s.dash||'none',style:`stroke:var(${s.color})`}));
+    if(cfg.endLabels){
+      const last=s.pts[s.pts.length-1];
+      const t=svg('text',{x:X(last[0])+8,y:Y(last[1])+4,'font-size':11,'font-weight':600,style:'fill:var(--ink2)'});
+      t.textContent=s.name; root.appendChild(t);
+    }
+  });
+
+  // markers (breakevens etc.): {x,y,label}
+  (cfg.markers||[]).forEach(mk=>{
+    root.appendChild(svg('circle',{cx:X(mk.x),cy:Y(mk.y),r:4.5,'stroke-width':2,style:'fill:var(--s1);stroke:var(--card)'}));
+    const t=svg('text',{x:X(mk.x),y:Y(mk.y)-10,'text-anchor':'middle','font-size':10.5,'font-weight':600,style:'fill:var(--ink2);font-variant-numeric:tabular-nums'});
+    t.textContent=mk.label; root.appendChild(t);
+  });
+
+  // vertical reference line {x,label}
+  if(cfg.vline){
+    root.appendChild(svg('line',{x1:X(cfg.vline.x),x2:X(cfg.vline.x),y1:m.t,y2:m.t+ih,'stroke-dasharray':'3 3',style:'stroke:var(--axis);stroke-width:1'}));
+    const t=svg('text',{x:X(cfg.vline.x),y:m.t+10,'text-anchor':'middle','font-size':10.5,style:'fill:var(--muted)'});
+    t.textContent=cfg.vline.label; root.appendChild(t);
+  }
+
+  // crosshair + tooltip
+  const cross=svg('line',{x1:0,x2:0,y1:m.t,y2:m.t+ih,visibility:'hidden',style:'stroke:var(--axis);stroke-width:1'});
+  root.appendChild(cross);
+  const hit=svg('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent'});
+  root.appendChild(hit);
+  const tip=el('div',{class:'tip'});
+  container.appendChild(root); container.appendChild(tip);
+
+  function showTip(clientX, clientY){
+    const r=root.getBoundingClientRect();
+    const px=(clientX-r.left)*(W/r.width);
+    const xVal=xlo+(px-m.l)/iw*(xhi-xlo);
+    if(xVal<xlo||xVal>xhi){hideTip();return;}
+    // snap to nearest sample of series 0
+    const pts0=cfg.series[0].pts;
+    let best=0,bd=Infinity;
+    for(let i=0;i<pts0.length;i++){const d=Math.abs(pts0[i][0]-xVal);if(d<bd){bd=d;best=i;}}
+    const sx=pts0[best][0];
+    cross.setAttribute('x1',X(sx)); cross.setAttribute('x2',X(sx));
+    cross.setAttribute('visibility','visible');
+    tip.textContent='';
+    const hdr=el('div',{class:'tx num'}); hdr.textContent=(cfg.xName||'x')+' '+fmt(sx, sx<10?2:sx<100?1:0); tip.appendChild(hdr);
+    for(const s of cfg.series){
+      let bi=0,bdd=Infinity;
+      for(let i=0;i<s.pts.length;i++){const d=Math.abs(s.pts[i][0]-sx);if(d<bdd){bdd=d;bi=i;}}
+      const row=el('div',{class:'trow'});
+      const k=el('span',{class:'k'}); k.style.borderTopColor='var('+s.color+')';
+      const nm=el('span',{class:'n'}); nm.textContent=s.name;
+      const vv=el('span',{class:'v num'}); vv.textContent=cfg.tipFmt?cfg.tipFmt(s.pts[bi][1]):fmt(s.pts[bi][1]);
+      const val=s.pts[bi][1];
+      if(cfg.plWash) vv.style.color = val>0?'var(--profit)':val<0?'var(--loss)':'';
+      row.appendChild(k);row.appendChild(nm);row.appendChild(vv);tip.appendChild(row);
+    }
+    tip.style.display='block';
+    const cw=container.getBoundingClientRect();
+    let lx=(clientX-cw.left)+14, ly=(clientY-cw.top)-10;
+    if(lx+tip.offsetWidth > cw.width-8) lx=(clientX-cw.left)-tip.offsetWidth-14;
+    tip.style.left=lx+'px'; tip.style.top=Math.max(0,ly)+'px';
+  }
+  function hideTip(){ tip.style.display='none'; cross.setAttribute('visibility','hidden'); }
+  hit.addEventListener('pointermove',e=>showTip(e.clientX,e.clientY));
+  hit.addEventListener('pointerleave',hideTip);
+}
+
+/* ================= LEARN: module cards ================= */
+(function renderLearn(){
+  const grid=document.getElementById('modulegrid');
+  MODULES.forEach(mod=>{
+    const ul=el('ul');
+    mod.keyPoints.forEach(k=>ul.appendChild(el('li',{text:k})));
+    const forms=el('div',{class:'formulas'});
+    (mod.formulas||[]).forEach(f=>forms.appendChild(el('span',{text:f})));
+    grid.appendChild(el('div',{class:'card mcard'},
+      el('span',{class:'eyebrow',text:'Module '+String(mod.module).padStart(2,'0')}),
+      el('h3',{text:mod.title}),
+      ul, forms,
+      el('div',{class:'foot'},
+        el('span',{class:'file',text:mod.file}),
+        el('button',{class:'btn ghost',text:'Take quiz →',onclick:()=>{show('quiz');selectQuizModule(mod.module);}}))
+    ));
+  });
+})();
+
+/* ================= TOOL 1: payoff builder ================= */
+const STRATS = {
+  'long-call':      {name:'Long call', legs:s=>[{q:1,t:'call',k:1.00}]},
+  'long-put':       {name:'Long put', legs:s=>[{q:1,t:'put',k:1.00}]},
+  'short-put':      {name:'Short put (naked)', legs:s=>[{q:-1,t:'put',k:0.95}]},
+  'short-call':     {name:'Short call (naked)', legs:s=>[{q:-1,t:'call',k:1.05}]},
+  'bull-call':      {name:'Bull call spread (debit)', legs:s=>[{q:1,t:'call',k:1.00},{q:-1,t:'call',k:1.10}]},
+  'bear-put':       {name:'Bear put spread (debit)', legs:s=>[{q:1,t:'put',k:1.00},{q:-1,t:'put',k:0.90}]},
+  'bull-put':       {name:'Bull put spread (credit)', legs:s=>[{q:-1,t:'put',k:0.95},{q:1,t:'put',k:0.90}]},
+  'bear-call':      {name:'Bear call spread (credit)', legs:s=>[{q:-1,t:'call',k:1.05},{q:1,t:'call',k:1.10}]},
+  'straddle':       {name:'Long straddle', legs:s=>[{q:1,t:'call',k:1.00},{q:1,t:'put',k:1.00}]},
+  'strangle':       {name:'Long strangle', legs:s=>[{q:1,t:'call',k:1.05},{q:1,t:'put',k:0.95}]},
+  'iron-condor':    {name:'Iron condor (credit)', legs:s=>[{q:1,t:'put',k:0.90},{q:-1,t:'put',k:0.95},{q:-1,t:'call',k:1.05},{q:1,t:'call',k:1.10}]},
+  'call-backspread':{name:'Call backspread (1×2)', legs:s=>[{q:-1,t:'call',k:1.00},{q:2,t:'call',k:1.05}]},
+};
+let poLegs=[];
+const poStrategySel=document.getElementById('po-strategy');
+Object.entries(STRATS).forEach(([k,v])=>poStrategySel.appendChild(el('option',{value:k,text:v.name})));
+function poRound(k){ const inc = k>=100? 5 : k>=40? 2.5 : 1; return Math.round(k/inc)*inc; }
+function poBuildLegs(){
+  const S=+document.getElementById('po-spot').value||100;
+  const iv=(+document.getElementById('po-iv').value||30)/100;
+  const dte=+document.getElementById('po-dte').value||30;
+  poLegs = STRATS[poStrategySel.value].legs(S).map(l=>{
+    const K=poRound(S*l.k);
+    const prem=bs(l.t,S,K,dte/365,iv,0.04).price;
+    return {q:l.q,t:l.t,k:K,p:Math.max(0.01,Math.round(prem*100)/100)};
+  });
+  poRenderLegRows();
+  poRender();
+}
+function poRenderLegRows(){
+  const tb=document.getElementById('po-legs'); tb.textContent='';
+  poLegs.forEach((l,i)=>{
+    const qin=el('input',{type:'number',value:l.q,step:1,min:-10,max:10,'aria-label':'quantity',oninput:e=>{l.q=+e.target.value||0;poSideCell(i);poRender();}});
+    const kin=el('input',{type:'number',value:l.k,step:0.5,min:0.5,'aria-label':'strike',oninput:e=>{l.k=+e.target.value||l.k;poRender();}});
+    const pin=el('input',{type:'number',value:l.p,step:0.01,min:0,'aria-label':'premium',oninput:e=>{l.p=+e.target.value||0;poRender();}});
+    tb.appendChild(el('tr',null,
+      el('td',{id:'po-side-'+i}),
+      el('td',null,qin),
+      el('td',{text:l.t.toUpperCase()}),
+      el('td',null,kin),
+      el('td',null,pin)));
+    poSideCell(i);
+  });
+}
+function poSideCell(i){
+  const c=document.getElementById('po-side-'+i); if(!c) return;
+  const l=poLegs[i];
+  c.textContent = l.q>0?'BUY':l.q<0?'SELL':'—';
+  c.className = l.q>0?'side-buy':l.q<0?'side-sell':'';
+}
+function poPayoff(S){
+  let pl=0;
+  for(const l of poLegs){
+    const intr = l.t==='call'?Math.max(S-l.k,0):Math.max(l.k-S,0);
+    pl += l.q*100*(intr-l.p);
+  }
+  return pl;
+}
+function poRender(){
+  const S0=+document.getElementById('po-spot').value||100;
+  const ks=poLegs.map(l=>l.k);
+  const lo=Math.max(0.01, Math.min(S0,...ks)*0.80), hi=Math.max(S0,...ks)*1.20;
+  const pts=[]; const N=240;
+  for(let i=0;i<=N;i++){ const x=lo+(hi-lo)*i/N; pts.push([x,poPayoff(x)]); }
+  // breakevens
+  const be=[];
+  for(let i=1;i<pts.length;i++){
+    const [x1,y1]=pts[i-1],[x2,y2]=pts[i];
+    if((y1<0&&y2>=0)||(y1>=0&&y2<0)){ const x=x1+(0-y1)/(y2-y1)*(x2-x1); if(Math.abs(y1)>1e-9||i===1) be.push(x); }
+  }
+  // extremes incl. S=0 and slopes beyond strikes
+  const callQty=poLegs.filter(l=>l.t==='call').reduce((a,l)=>a+l.q,0);
+  const candidates=[0,...ks,lo,hi].map(x=>poPayoff(x));
+  let maxP=Math.max(...candidates), maxL=Math.min(...candidates);
+  if(callQty>0) maxP=Infinity;
+  if(callQty<0) maxL=-Infinity;
+  const netCash=poLegs.reduce((a,l)=>a-(l.q*100*l.p),0); // + = credit received
+  lineChart(document.getElementById('po-chart'),{
+    series:[{name:'P&L at expiry',color:'--s1',pts}],
+    yZeroLine:true, plWash:true, xName:'Spot', tipFmt:v=>money(v),
+    yFmt:v=>(v<0?'−':'')+'$'+fmt(Math.abs(v),0),
+    vline:{x:S0,label:'spot '+fmt(S0,0)},
+    markers:be.map(x=>({x,y:0,label:'BE '+fmt(x,2)})),
+    label:'Payoff at expiration'
+  });
+  const tiles=document.getElementById('po-tiles'); tiles.textContent='';
+  const tile=(l,v,cls)=>tiles.appendChild(el('div',{class:'tile'},el('div',{class:'l',text:l}),el('div',{class:'v num'+(cls||''),text:v})));
+  tile('Max profit', money(maxP), maxP>0?' pos':'');
+  tile('Max loss', money(maxL), maxL<0?' neg':'');
+  tile('Breakeven'+(be.length>1?'s':''), be.length?be.map(x=>fmt(x,2)).join(' / '):'—');
+  tile(netCash>=0?'Net credit':'Net debit', money(Math.abs(netCash)));
+  const rr = isFinite(maxP)&&isFinite(maxL)&&maxL<0 ? fmt(maxP/(-maxL),2)+' : 1' : '∞';
+  tile('Reward : risk', rr);
+}
+document.getElementById('po-strategy').addEventListener('change',poBuildLegs);
+document.getElementById('po-reprice').addEventListener('click',poBuildLegs);
+['po-spot','po-iv','po-dte'].forEach(id=>document.getElementById(id).addEventListener('change',poBuildLegs));
+
+/* ================= TOOL 2: greeks explorer ================= */
+function gxRender(){
+  const type=document.getElementById('gx-type').value;
+  const S=+document.getElementById('gx-spot').value;
+  const K=+document.getElementById('gx-strike').value||100;
+  const dte=+document.getElementById('gx-dte').value;
+  const iv=(+document.getElementById('gx-iv').value)/100;
+  const r=(+document.getElementById('gx-r').value||0)/100;
+  document.getElementById('gx-spot-v').textContent=fmt(S,1);
+  document.getElementById('gx-dte-v').textContent=dte;
+  document.getElementById('gx-iv-v').textContent=Math.round(iv*100);
+
+  const g=bs(type,S,K,dte/365,iv,r);
+  const tiles=document.getElementById('gx-tiles'); tiles.textContent='';
+  const tile=(l,v,cls)=>tiles.appendChild(el('div',{class:'tile'},el('div',{class:'l',text:l}),el('div',{class:'v num'+(cls||''),text:v})));
+  tile('Price', '$'+fmt(g.price,2));
+  tile('Delta', fmt(g.delta,3));
+  tile('Gamma', fmt(g.gamma,4));
+  tile('Theta / day', money(g.theta*1), g.theta<0?' neg':'');
+  tile('Vega / vol pt', '$'+fmt(g.vega,3));
+  const lev = g.price>0.005 ? fmt(Math.abs(g.delta)*S/g.price,1)+'×' : '—';
+  tile('Effective leverage λ', lev);
+
+  const dtes=[{d:dte,name:dte+' DTE',color:'--s1'},{d:Math.max(1,Math.round(dte/2)),name:Math.max(1,Math.round(dte/2))+' DTE',color:'--s2'},{d:0,name:'At expiry',color:'--s3'}];
+  const lo=K*0.65, hi=K*1.35, N=180;
+  const series=dtes.map(cfgd=>{
+    const pts=[];
+    for(let i=0;i<=N;i++){ const x=lo+(hi-lo)*i/N; pts.push([x, bs(type,x,K,cfgd.d/365,iv,r).price]); }
+    return {name:cfgd.name,color:cfgd.color,pts};
+  });
+  lineChart(document.getElementById('gx-chart'),{
+    series, xName:'Spot', endLabels:true,
+    yFmt:v=>'$'+fmt(v,0), tipFmt:v=>'$'+fmt(v,2),
+    vline:{x:S,label:'spot '+fmt(S,1)},
+    label:'Option value vs spot at three dates'
+  });
+  const lg=document.getElementById('gx-legend'); lg.textContent='';
+  series.forEach(s=>{
+    const sw=el('i'); sw.style.borderTopColor='var('+s.color+')';
+    lg.appendChild(el('span',null,sw,s.name));
+  });
+}
+['gx-type','gx-spot','gx-strike','gx-dte','gx-iv','gx-r'].forEach(id=>document.getElementById(id).addEventListener('input',gxRender));
+
+/* ================= TOOL 3: risk lab ================= */
+function rlRender(){
+  const acct=+document.getElementById('rl-acct').value||10000;
+  const f=(+document.getElementById('rl-risk').value||2)/100;
+  const p=(+document.getElementById('rl-win').value||40)/100;
+  const b=+document.getElementById('rl-payoff').value||2;
+  const n=Math.min(1000,+document.getElementById('rl-n').value||100);
+  const q=1-p;
+  const expectR = p*b-q;                       // expectancy in R
+  const kelly = (b*p-q)/b;                     // Kelly fraction
+  // Monte Carlo: fixed fraction f of current equity risked per trade
+  const TRIALS=4000; let ruined=0; const finals=[];
+  for(let t=0;t<TRIALS;t++){
+    let eq=1, hitRuin=false;
+    for(let i=0;i<n;i++){
+      eq *= (Math.random()<p) ? (1+b*f) : (1-f);
+      if(eq<=0.5){ hitRuin=true; break; }
+    }
+    if(hitRuin) ruined++; else finals.push(eq);
+  }
+  finals.sort((a,z)=>a-z);
+  const pct=(arr,q_)=>arr.length?arr[Math.min(arr.length-1,Math.floor(q_*arr.length))]:0;
+  const med=pct(finals,0.5), p5=pct(finals,0.05), p95=pct(finals,0.95);
+  const tiles=document.getElementById('rl-tiles'); tiles.textContent='';
+  const tile=(l,v,cls)=>tiles.appendChild(el('div',{class:'tile'},el('div',{class:'l',text:l}),el('div',{class:'v num'+(cls||''),text:v})));
+  tile('Expectancy / trade', fmt(expectR,2)+' R  ('+money(expectR*f*acct)+')', expectR>0?' pos':' neg');
+  tile('Kelly f*', kelly>0?fmt(kelly*100,1)+'%':'0% — no edge', kelly>0?'':' neg');
+  tile('Half-Kelly (use this)', kelly>0?fmt(kelly*50,1)+'%':'—');
+  tile('P(−50% drawdown in '+n+' trades)', fmt(ruined/TRIALS*100,1)+'%', ruined/TRIALS>0.05?' neg':' pos');
+  tile('Median ending equity', money(med*acct));
+  tile('5th – 95th percentile', money(p5*acct)+' – '+money(p95*acct));
+}
+['rl-acct','rl-risk','rl-win','rl-payoff','rl-n'].forEach(id=>document.getElementById(id).addEventListener('change',rlRender));
+
+/* ================= QUIZ ================= */
+const STORE_KEY='optionsCourseQuiz.v1';
+let quizState={};
+try{ quizState=JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); }catch(e){ quizState={}; }
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(quizState)); }catch(e){} }
+let currentModule = QUIZ.length?QUIZ[0].module:1;
+
+function moduleScore(m){
+  const mod=QUIZ.find(x=>x.module===m); if(!mod) return {done:0,right:0,total:0};
+  let done=0,right=0;
+  mod.questions.forEach((_,i)=>{
+    const st=quizState['m'+m+'q'+i];
+    if(st){ done++; if(st.correct) right++; }
+  });
+  return {done,right,total:mod.questions.length};
+}
+function renderChips(){
+  const chips=document.getElementById('quiz-chips'); chips.textContent='';
+  QUIZ.forEach(mod=>{
+    const sc=moduleScore(mod.module);
+    const b=el('button',{role:'tab','aria-selected':String(mod.module===currentModule),
+      onclick:()=>selectQuizModule(mod.module)});
+    b.appendChild(document.createTextNode(String(mod.module).padStart(2,'0')));
+    if(sc.done===sc.total&&sc.total>0){
+      const s=el('span',{class:'pct num'}); s.textContent=Math.round(sc.right/sc.total*100)+'%'; b.appendChild(s);
+    }
+    chips.appendChild(b);
+  });
+}
+function selectQuizModule(m){ currentModule=m; renderChips(); renderQuizBody(); }
+
+// question renderer shared by quiz & exam
+// ctx: {stateGet, stateSet, idxLabel} returns card element
+function questionCard(qd, ctx){
+  const card=el('div',{class:'card q'});
+  card.appendChild(el('div',{class:'qn',text:ctx.idxLabel}));
+  card.appendChild(el('div',{class:'qt',text:qd.q}));
+  const explain=el('div',{class:'explain'}); explain.hidden=true; explain.textContent=qd.explain;
+  const verdict=el('div',{class:'verdict'}); verdict.hidden=true;
+
+  if(qd.type==='mc'){
+    const wrap=el('div',{class:'choices'});
+    const btns=[];
+    const finish=(pickedIdx)=>{
+      btns.forEach((b,i)=>{
+        b.disabled=true;
+        if(i===qd.answer) b.classList.add('right');
+        else if(i===pickedIdx) b.classList.add('wrong');
+      });
+      verdict.hidden=false;
+      const ok = pickedIdx===qd.answer;
+      verdict.textContent = ok?'Correct':'Not quite';
+      verdict.className='verdict '+(ok?'right':'wrong');
+      explain.hidden=false;
+    };
+    qd.choices.forEach((c,i)=>{
+      const b=el('button',{class:'choice',onclick:()=>{
+        if(ctx.stateGet()) return;
+        ctx.stateSet({picked:i,correct:i===qd.answer});
+        finish(i);
+      }});
+      b.appendChild(el('span',{class:'idx',text:String.fromCharCode(65+i)}));
+      b.appendChild(document.createTextNode(c));
+      wrap.appendChild(b); btns.push(b);
+    });
+    card.appendChild(wrap);
+    const prev=ctx.stateGet();
+    if(prev) finish(prev.picked);
+  } else { // numeric
+    const input=el('input',{type:'number',step:'any','aria-label':'your answer'});
+    const unit=el('span',{class:'unit',text:qd.unit||''});
+    const finish=(val)=>{
+      input.value=val; input.disabled=true; check.disabled=true;
+      const ok=Math.abs(val-qd.answer)<=qd.tolerance;
+      verdict.hidden=false;
+      verdict.textContent = ok?'Correct':('Not quite — answer: '+qd.answer+(qd.unit?' '+qd.unit:''));
+      verdict.className='verdict '+(ok?'right':'wrong');
+      explain.hidden=false;
+    };
+    const check=el('button',{class:'btn',text:'Check',onclick:()=>{
+      if(ctx.stateGet()) return;
+      const v=parseFloat(input.value);
+      if(!isFinite(v)) return;
+      ctx.stateSet({val:v,correct:Math.abs(v-qd.answer)<=qd.tolerance});
+      finish(v);
+    }});
+    input.addEventListener('keydown',e=>{ if(e.key==='Enter') check.click(); });
+    card.appendChild(el('div',{class:'numrow'},input,unit,check));
+    const prev=ctx.stateGet();
+    if(prev) finish(prev.val);
+  }
+  card.appendChild(verdict);
+  card.appendChild(explain);
+  return card;
+}
+
+function renderQuizBody(){
+  const body=document.getElementById('quiz-body'); body.textContent='';
+  const mod=QUIZ.find(x=>x.module===currentModule); if(!mod){ body.textContent='No quiz data.'; return; }
+  const sc=moduleScore(mod.module);
+  const head=el('div',{class:'quizhead'},
+    el('h2',{text:String(mod.module).padStart(2,'0')+' · '+mod.title}),
+    el('span',{class:'scorechip num',id:'quiz-score',text:sc.right+' / '+sc.done+' answered · '+sc.total+' total'}),
+    el('button',{class:'btn ghost',text:'Reset module',onclick:()=>{
+      mod.questions.forEach((_,i)=>delete quizState['m'+mod.module+'q'+i]);
+      saveState(); renderChips(); renderQuizBody();
+    }}));
+  body.appendChild(head);
+  const stack=el('div',{class:'stack'});
+  mod.questions.forEach((qd,i)=>{
+    const key='m'+mod.module+'q'+i;
+    stack.appendChild(questionCard(qd,{
+      idxLabel:'Question '+(i+1)+' of '+mod.questions.length+(qd.type==='numeric'?' · numeric':''),
+      stateGet:()=>quizState[key],
+      stateSet:(v)=>{ quizState[key]=v; saveState();
+        const s=moduleScore(mod.module);
+        const chip=document.getElementById('quiz-score');
+        if(chip) chip.textContent=s.right+' / '+s.done+' answered · '+s.total+' total';
+        renderChips(); },
+    }));
+  });
+  body.appendChild(stack);
+}
+
+/* ================= EXAM ================= */
+let examQs=[], examState={};
+function newExam(){
+  examQs=[]; examState={};
+  QUIZ.forEach(mod=>{
+    const idxs=mod.questions.map((_,i)=>i);
+    for(let i=idxs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [idxs[i],idxs[j]]=[idxs[j],idxs[i]]; }
+    idxs.slice(0,3).forEach(i=>examQs.push({mod:mod.module,title:mod.title,q:mod.questions[i]}));
+  });
+  for(let i=examQs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [examQs[i],examQs[j]]=[examQs[j],examQs[i]]; }
+  renderExam();
+}
+function renderExam(){
+  const body=document.getElementById('exam-body'); body.textContent='';
+  const prog=document.getElementById('exam-progress'); prog.hidden=false;
+  const stack=el('div',{class:'stack'});
+  const update=()=>{
+    const done=Object.keys(examState).length;
+    const right=Object.values(examState).filter(s=>s.correct).length;
+    prog.textContent=done+' / '+examQs.length+' answered · '+right+' correct';
+    if(done===examQs.length&&examQs.length) showSummary(right);
+  };
+  examQs.forEach((eq,i)=>{
+    stack.appendChild(questionCard(eq.q,{
+      idxLabel:'Q'+(i+1)+' · module '+String(eq.mod).padStart(2,'0'),
+      stateGet:()=>examState['e'+i],
+      stateSet:v=>{ examState['e'+i]=v; update(); },
+    }));
+  });
+  function showSummary(right){
+    if(document.getElementById('exam-summary')) return;
+    const per={};
+    examQs.forEach((eq,i)=>{
+      per[eq.mod]=per[eq.mod]||{title:eq.title,right:0,total:0};
+      per[eq.mod].total++;
+      if(examState['e'+i]&&examState['e'+i].correct) per[eq.mod].right++;
+    });
+    const sm=el('div',{class:'card exam-summary',id:'exam-summary'});
+    sm.appendChild(el('span',{class:'eyebrow',text:'Result'}));
+    const pctv=Math.round(right/examQs.length*100);
+    sm.appendChild(el('div',{class:'big num',text:right+' / '+examQs.length+'  ('+pctv+'%)'}));
+    sm.appendChild(el('p',{class:'deck',text:pctv>=83?'Pass. Re-read whatever you missed, then go paper-trade the roadmap in module 08.':'Below the 20/24 bar — revisit the weakest modules below before sizing up anything.'}));
+    Object.keys(per).sort((a,z)=>per[a].right/per[a].total-per[z].right/per[z].total).forEach(m=>{
+      const r=per[m];
+      sm.appendChild(el('div',{class:'perline'},
+        el('span',{class:'n',text:String(m).padStart(2,'0')+' · '+r.title}),
+        el('span',{class:'c',text:r.right+'/'+r.total})));
+    });
+    body.insertBefore(sm, body.firstChild);
+    sm.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  body.appendChild(stack);
+  update();
+}
+document.getElementById('exam-new').addEventListener('click',()=>{
+  const old=document.getElementById('exam-summary'); if(old) old.remove();
+  newExam();
+});
+
+/* ================= boot ================= */
+poBuildLegs();
+gxRender();
+rlRender();
+renderChips();
+renderQuizBody();
+newExam();
+</script>

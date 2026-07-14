@@ -1,0 +1,94 @@
+{
+  "module": 8,
+  "title": "Trading Plan, Metrics, and Psychology",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Which of these traders has POSITIVE expectancy per trade (E = p*W - (1-p)*L)?",
+      "choices": [
+        "30% win rate, average win $500, average loss $150",
+        "75% win rate, average win $80, average loss $300",
+        "50% win rate, average win $200, average loss $220",
+        "60% win rate, average win $100, average loss $180"
+      ],
+      "answer": 0,
+      "explain": "A: E = 0.30 x 500 - 0.70 x 150 = 150 - 105 = +$45. B: 0.75 x 80 - 0.25 x 300 = 60 - 75 = -$15. C: 100 - 110 = -$10. D: 60 - 72 = -$12. Win rate alone tells you nothing - the trader who is wrong 70% of the time is the only profitable one here, because the win/loss size ratio (3.3:1) more than compensates. Breakeven win rate is p* = L/(W+L): trader A only needs 150/650 = 23%."
+    },
+    {
+      "type": "mc",
+      "q": "After 20 live trades you have 13 wins (65%). What is the statistically honest conclusion?",
+      "choices": [
+        "The edge is proven; increase size per the scaling schedule",
+        "Too small a sample - a zero-edge coin-flipper posts 13+ wins in 20 about 13% of the time, so keep size flat and keep collecting data",
+        "The 65% win rate guarantees positive expectancy",
+        "20 trades is enough if they were all the same setup"
+      ],
+      "answer": 1,
+      "explain": "With a true 50% win rate, P(13 or more wins in 20) is about 13% - roughly one no-edge trader in eight shows this record by luck. The standard error of a win rate at n=20 is sqrt(0.25/20) = 11.2 points, so the 95% band is about +/-22 points. Also, win rate alone never guarantees expectancy (choice C confuses the two). Rule of thumb from the module: no setup conclusions before ~50 trades, no performance-justified size increases before ~100."
+    },
+    {
+      "type": "mc",
+      "q": "In the process-vs-outcome grading matrix, which journal entry is the MOST dangerous for a leveraged trader's long-run survival?",
+      "choices": [
+        "Followed the plan and lost money",
+        "Followed the plan and made money",
+        "Broke the plan and lost money",
+        "Broke the plan and made money"
+      ],
+      "answer": 3,
+      "explain": "A rewarded rule violation trains you to repeat the violation - and the repeat comes at larger size with leverage attached. Plan-following losses are just variance (tuition), and plan-breaking losses at least deliver an honest lesson. That is why process grades are assigned independently of P&L: this trade earns a D even though it won."
+    },
+    {
+      "type": "mc",
+      "q": "You hit your daily loss limit at 11:00 AM. What does a properly built tilt protocol require?",
+      "choices": [
+        "Flatten discretionary positions, close the platform, done for the day; return tomorrow at half size",
+        "Switch to half size for the rest of today and keep trading",
+        "Paper trade until 2 PM, then resume live if the paper trades are green",
+        "Sell premium for the rest of the day, since credit trades have a higher win rate"
+      ],
+      "answer": 0,
+      "explain": "The daily stop is a hard, mechanical rule precisely because the tilted brain cannot assess its own impairment - so no same-day resumption at any size, live or 'earned back' via paper. The next-day half-size rule cuts exposure on the day your judgment is statistically worst. Choice D is the classic revenge pattern wearing a strategy costume: higher win rate structures with bigger tail losses are the worst thing to reach for while tilted."
+    },
+    {
+      "type": "mc",
+      "q": "Which pair of things does paper trading systematically FAIL to teach?",
+      "choices": [
+        "Order-entry mechanics and multi-leg ticket construction",
+        "Realistic fills/slippage and real-money emotional control",
+        "How a debit spread's value responds to spot and time",
+        "How to write and maintain a trade journal"
+      ],
+      "answer": 1,
+      "explain": "Paper platforms typically fill at mid or better with no slippage, while live trading crosses real spreads and stops fill wherever the market actually trades - and fake money produces none of the fear that makes discipline hard. Everything else listed is exactly what paper trading IS good for: mechanics, structure behavior, and process rehearsal. That's why paper graduates you to one-lot small size, never directly to full size."
+    },
+    {
+      "type": "mc",
+      "q": "A trader is on an 8-trade win streak and wants to triple position size immediately. What does a sound trading plan say?",
+      "choices": [
+        "Triple size - the streak proves the edge is real",
+        "Double size but only on the best setup",
+        "Size is set by a fixed-fraction formula and changes only at scheduled reviews, in steps of about +25%, with a minimum trade count between steps",
+        "Cut size in half, because a win streak means a loss streak is now due"
+      ],
+      "answer": 2,
+      "explain": "Leverage creep after win streaks is one of the classic failure modes: streaks of 4-8 wins are routine statistical noise for any win rate near 50%, not proof of edge. The counter-rule removes the decision from the euphoric moment - size changes happen only at scheduled (e.g., monthly) reviews, keyed to account size and process gates, in bounded steps. Choice D commits the gambler's fallacy in the other direction: past wins do not make a loss 'due'."
+    },
+    {
+      "type": "numeric",
+      "q": "A trader has a 45% win rate with an average win of $380 and an average loss of $220. What is the expectancy per trade in dollars, using E = p*W - (1-p)*L? Round to the nearest dollar.",
+      "answer": 50,
+      "tolerance": 1,
+      "unit": "$",
+      "explain": "E = 0.45 x 380 - 0.55 x 220 = 171 - 121 = +$50 per trade. Profit factor = 171/121 = 1.41. The breakeven win rate for this payoff shape is 220/(380+220) = 36.7%, so the 45% win rate carries a real cushion - but remember friction reduces E dollar-for-dollar, and a sample under ~100 trades makes all three inputs provisional."
+    },
+    {
+      "type": "numeric",
+      "q": "A trader risks exactly $400 per trade (every loss is a full -$400 stop). The win rate is 40% and winners average 2.2R, i.e. $880. What is the expectancy per trade in dollars? Round to the nearest dollar.",
+      "answer": 112,
+      "tolerance": 1,
+      "unit": "$",
+      "explain": "E = 0.40 x 880 - 0.60 x 400 = 352 - 240 = +$112 per trade, or +0.28R. This is the Trader-A profile from the module: losing 60% of the time while printing money, because the 2.2:1 payoff only requires a breakeven win rate of 400/(880+400) = 31.3%. The psychological price is long losing streaks - at a 60% loss rate, 6 straight losses (0.6^6 = 4.7%) will happen regularly - which is exactly what the sizing cap and daily loss limit are built to survive."
+    }
+  ]
+}

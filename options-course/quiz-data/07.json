@@ -1,0 +1,94 @@
+{
+  "module": 7,
+  "title": "Execution, Liquidity, and Market Mechanics",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Which of these bid/ask spreads imposes the LARGEST round-trip cost as a percentage of the option's mid price?",
+      "choices": [
+        "$0.02 spread on a $2.00 option",
+        "$0.05 spread on a $0.50 option",
+        "$0.10 spread on a $4.00 option",
+        "$0.30 spread on a $15.00 option"
+      ],
+      "answer": 1,
+      "explain": "Crossing the spread on both entry and exit costs one full spread relative to mid. As a percentage of mid: 0.05/0.50 = 10%, versus 0.02/2.00 = 1%, 0.10/4.00 = 2.5%, and 0.30/15.00 = 2%. Cheap OTM options are structurally the most expensive to trade because the spread is huge relative to the premium - the option must move ~10% in your favor just to cover friction."
+    },
+    {
+      "type": "mc",
+      "q": "You need to enter an options position immediately on a fast-moving momentum signal. The quote is $2.40 bid / $2.50 ask. What is the correct order?",
+      "choices": [
+        "A market order, since speed matters most",
+        "A buy limit at $2.50 (or a cent above) - a marketable limit",
+        "A buy stop at $2.55 to confirm the momentum first",
+        "A buy limit at $2.40 and wait for the market to come to you"
+      ],
+      "answer": 1,
+      "explain": "A marketable limit priced at or just through the ask fills immediately against displayed liquidity, exactly like a market order, but can never fill worse than your stated price. Market orders on options are a blank check into a thin, flickering book. Bidding $2.40 gives no immediacy at all, and stop orders on options trigger off sparse, unreliable option prints."
+    },
+    {
+      "type": "mc",
+      "q": "You are short an in-the-money American-style call. Under what condition should you expect early assignment tomorrow morning?",
+      "choices": [
+        "The stock goes ex-dividend tomorrow and the call's extrinsic value is less than the dividend",
+        "The call's delta has risen above 0.50",
+        "Implied volatility on the option has spiked",
+        "The stock goes ex-dividend tomorrow and the call's extrinsic value is greater than the dividend"
+      ],
+      "answer": 0,
+      "explain": "Exercising a call forfeits its remaining extrinsic value; the one prize worth that forfeit is an imminent dividend. When extrinsic < dividend on the last day before the ex-date, a holder nets (dividend - extrinsic) per share by exercising, so rational holders do - and you get assigned, waking up short shares and owing the dividend. High delta or high IV alone never makes early exercise rational."
+    },
+    {
+      "type": "mc",
+      "q": "Which statement about SPX options (versus SPY options) is correct?",
+      "choices": [
+        "SPX options are American-style, so early assignment risk is higher than on SPY",
+        "SPX options deliver 100 SPY shares if they finish in the money",
+        "SPX options are European-style and cash-settled, so they can never be assigned early and never leave you with a share position",
+        "SPX options are exempt from the pattern day trader rule"
+      ],
+      "answer": 2,
+      "explain": "SPX is a European-style, cash-settled index option: no exercise before expiration is possible, and an ITM finish pays intrinsic value in cash - no shares, no pin risk, no dividend risk. (For US taxpayers they also get Section 1256 60/40 treatment - a tax feature, not an exercise feature.) PDT applies to day trades in any option, SPX included."
+    },
+    {
+      "type": "mc",
+      "q": "Your long call finishes expiration Friday with the stock $0.01 above the strike, and you give your broker no instructions. What happens?",
+      "choices": [
+        "It expires worthless because it is inside the $0.05 minimum threshold",
+        "It is automatically exercised by the OCC, and you own 100 shares per contract at the strike",
+        "It is cash-settled for $1 per contract",
+        "The broker always sells it at the closing bid on your behalf"
+      ],
+      "answer": 1,
+      "explain": "The OCC auto-exercises any option finishing $0.01 or more in the money (exercise by exception) unless a do-not-exercise instruction is filed. You now hold a full-notional stock position over the weekend to capture one cent of intrinsic - and if your account cannot support the shares, the broker's risk desk resolves it on its terms, not yours. Manage your own expirations: close or file DNE before the cutoff."
+    },
+    {
+      "type": "mc",
+      "q": "Which trader is at risk of being flagged as a Pattern Day Trader?",
+      "choices": [
+        "A cash-account trader who does one 0DTE round trip every single day",
+        "A margin-account trader with $40,000 in equity who day-trades ten times a week",
+        "A margin-account trader with $15,000 in equity who makes 4 same-day option round trips within 5 business days",
+        "A margin-account trader who buys options on Monday and sells them on Tuesday, every week"
+      ],
+      "answer": 2,
+      "explain": "PDT is a margin-account rule: 4 or more day trades within 5 rolling business days (when they exceed 6% of trades) triggers the flag, and accounts below $25,000 get restricted. Cash accounts are exempt (they face T+1 settlement friction instead), a $40k account exceeds the $25k minimum so the flag has no bite, and overnight holds are not day trades at all."
+    },
+    {
+      "type": "numeric",
+      "q": "An active trader always crosses a $0.06-wide bid/ask spread on both entry and exit (paying one full spread per round trip), trades 4 contracts per trade with the standard 100 multiplier, and makes 150 round trips per year. What is the total annual spread cost in dollars? Round to the nearest dollar.",
+      "answer": 3600,
+      "tolerance": 1,
+      "unit": "$",
+      "explain": "Round-trip cost per contract = 0.06 x 100 = $6. Per trade: 6 x 4 = $24. Per year: 24 x 150 = $3,600 - pure friction that never appears as a losing trade, only as every trade being slightly worse. Working the mid and capturing half the spread would cut it to $1,800."
+    },
+    {
+      "type": "numeric",
+      "q": "In a margin account, a stock trades at $80 and you sell one naked 75-strike put for a $1.20 premium. The buying power reduction per contract is 100 times the greater of (20% of the stock price, minus the out-of-the-money amount, plus the premium) or (10% of the strike price, plus the premium). What is the buying power reduction in dollars? Round to the nearest dollar.",
+      "answer": 1220,
+      "tolerance": 1,
+      "unit": "$",
+      "explain": "Formula A: 0.20 x 80 - (80 - 75) + 1.20 = 16 - 5 + 1.20 = 12.20 per share, or $1,220. Formula B: 0.10 x 75 + 1.20 = 8.70 per share, or $870. BPR = the greater = $1,220. Note the max loss is 75 - 1.20 = $73.80 per share ($7,380) if the stock goes to zero - about 6x the BPR. Size by max loss, never by buying power."
+    }
+  ]
+}

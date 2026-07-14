@@ -1,0 +1,94 @@
+{
+  "module": 6,
+  "title": "Leverage, Position Sizing, and Risk of Ruin",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "An option has lambda (effective leverage) of 12. What does that number tell you?",
+      "choices": [
+        "The contract's notional value is 12 times your account equity",
+        "A 1% move in the underlying moves the option price by roughly 12%",
+        "You can buy 12 contracts per $1,000 of margin",
+        "The option's gamma is 12 times its theta"
+      ],
+      "answer": 1,
+      "explain": "Lambda = delta x spot / option price is an elasticity: the approximate percentage change in the option for a 1% change in the underlying. It is the honest measure of leverage, since the option only participates in the stock's move through its delta. It holds only locally - gamma changes it as the stock moves, and lambda drifts higher as an OTM option decays."
+    },
+    {
+      "type": "mc",
+      "q": "Stock at $100. Which position has the HIGHEST effective leverage (lambda)?",
+      "choices": [
+        "60-DTE 90-strike call at $11.20 with delta 0.85",
+        "30-DTE 100-strike call at $2.80 with delta 0.52",
+        "5-DTE 105-strike call at $0.30 with delta 0.15",
+        "100 shares of the stock itself"
+      ],
+      "answer": 2,
+      "explain": "Compute lambda = delta x 100 / price for each: deep ITM = 85/11.20 = 7.6x; ATM = 52/2.80 = 18.6x; OTM weekly = 15/0.30 = 50.0x; stock = 1x. Cheap short-dated OTM options carry the most leverage per premium dollar - which is why they need the smallest position sizes, not the largest."
+    },
+    {
+      "type": "mc",
+      "q": "A trader has a genuinely positive-EV strategy but risks 40% of the account on every trade. What does the math say about the most likely long-run outcome?",
+      "choices": [
+        "The account compounds at the strategy's arithmetic EV rate",
+        "The median account equity shrinks toward zero, because expected log growth is negative even though EV is positive",
+        "Position size cannot change the outcome as long as EV is positive",
+        "Variance decreases as the bet size increases, stabilizing returns"
+      ],
+      "answer": 1,
+      "explain": "A compounding account experiences geometric (log) growth, not the arithmetic average. Past a threshold bet size, g = p*ln(1+f*b) + q*ln(1-f) turns negative even when p*W - q*L > 0. The arithmetic mean stays positive because it is carried by a tiny fraction of lucky paths (the St. Petersburg effect), while the typical path is ruined. Oversizing flips the sign of your realized outcome."
+    },
+    {
+      "type": "mc",
+      "q": "After a 60% drawdown, what percentage gain on remaining equity is required just to get back to breakeven?",
+      "choices": [
+        "+60%",
+        "+100%",
+        "+150%",
+        "+233%"
+      ],
+      "answer": 2,
+      "explain": "Required gain = D / (1 - D) = 0.60 / 0.40 = 1.50, i.e. +150%. Recovery requirements grow nonlinearly with drawdown depth (-50% needs +100%, -90% needs +900%), which is why hard loss limits and drawdown-triggered size reductions defend the account before the math becomes hopeless."
+    },
+    {
+      "type": "mc",
+      "q": "A credit spread wins $1.00 with an estimated 85% probability and otherwise loses $4.00, so full Kelly gives f* = 25% of bankroll. Why do disciplined traders size short premium at a small fraction of this?",
+      "choices": [
+        "The Kelly criterion is only valid for long option positions",
+        "With a small payoff ratio b, f* is hypersensitive to the win-rate estimate - if true p is 0.80 instead of 0.85, f* drops to zero - and real tail losses can exceed the modeled loss",
+        "Broker margin requirements make a 25% allocation impossible",
+        "Because 25% is actually below the growth-optimal size for high-win-rate trades"
+      ],
+      "answer": 1,
+      "explain": "With b = 0.25: f* = (0.25 x 0.85 - 0.15) / 0.25 = 25%, but at p = 0.80, f* = (0.20 - 0.20) / 0.25 = 0. A five-point misjudgment of win rate - one volatility regime change - erases the entire edge, and betting above true Kelly destroys growth. Add the fact that short-premium loss tails in vol spikes can exceed modeled losses, and quarter Kelly (or the 1-5% max-loss tiers) is the standard."
+    },
+    {
+      "type": "mc",
+      "q": "A trader holds bullish option positions on five different large-cap tech names, each sized at 2% max loss, and calls the book diversified. What is the risk-management reality?",
+      "choices": [
+        "The book is well diversified because it holds five different underlyings",
+        "It is effectively a single ~10% bet on one factor, because correlations among these names rise toward 1 in a selloff",
+        "Total risk is under 2% because the positions hedge each other",
+        "The book is safe as long as the positions use different expiration dates"
+      ],
+      "answer": 1,
+      "explain": "Correlated positions fail together: in a risk-off move, large-cap tech trades like one asset, so five 2% bullish bets are one 10% bet on 'tech/index up.' The fixes are a cap on aggregate max loss per correlated cluster and a beta-weighted dollar-delta limit, which converts every position into index-equivalent exposure and exposes the concentration. Different expiries do not remove the shared factor risk."
+    },
+    {
+      "type": "numeric",
+      "q": "A stock trades at $200. A call option on it costs $4.00 and has a delta of 0.36. Compute the option's effective leverage, lambda (in x, rounded to one decimal).",
+      "answer": 18.0,
+      "tolerance": 0.1,
+      "unit": "x",
+      "explain": "Lambda = delta x spot / option price = 0.36 x 200 / 4.00 = 72 / 4.00 = 18.0x. A 1% move in the stock moves this option by roughly 18%."
+    },
+    {
+      "type": "numeric",
+      "q": "Stock at $120. You sell one naked 110-strike put for $2.00 (contract multiplier 100). Reg-T initial margin is the GREATER of (20% of the underlying price - OTM amount + premium) or (10% of the strike + premium), times 100. Compute the margin requirement in dollars (whole number).",
+      "answer": 1600,
+      "tolerance": 1,
+      "unit": "$",
+      "explain": "Leg 1: 0.20 x 120 - 10.00 + 2.00 = 24 - 10 + 2 = $16.00 per share -> $1,600. Leg 2: 0.10 x 110 + 2.00 = $13.00 per share -> $1,300. The requirement is the greater: $1,600. Note the max loss (stock to zero) is (110 - 2.00) x 100 = $10,800 - nearly 7x the margin - which is why short premium is sized by max loss, never by margin."
+    }
+  ]
+}

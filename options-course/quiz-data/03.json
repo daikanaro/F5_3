@@ -1,0 +1,94 @@
+{
+  "module": 3,
+  "title": "Implied Volatility and Vol Events",
+  "questions": [
+    {
+      "type": "mc",
+      "q": "Which statement best describes implied volatility (IV)?",
+      "choices": [
+        "The standard deviation of the stock's returns over the past year",
+        "The volatility number backed out of current option prices - the market's traded price for future movement",
+        "A guaranteed forecast of how much the stock will move before expiration",
+        "The ratio of an option's price to the stock's price"
+      ],
+      "answer": 1,
+      "explain": "IV is found by inverting the pricing model: it is the volatility that reproduces the option's market price. It is forward-looking and set by supply and demand, so it is a price (which can be wrong), not a measurement of the past and not a guarantee."
+    },
+    {
+      "type": "mc",
+      "q": "The rule of thumb '1-day expected move = IV / 16' works because:",
+      "choices": [
+        "There are 16 trading hours in two market days",
+        "Volatility scales with the square root of time and sqrt(252 trading days) is about 15.9",
+        "Options lose 1/16 of their value per day",
+        "The VIX is calibrated so that 16 is its long-run average"
+      ],
+      "answer": 1,
+      "explain": "Variance scales linearly with time, so volatility scales with sqrt(time). Converting annualized IV to one trading day divides by sqrt(252) = 15.87, which rounds to 16."
+    },
+    {
+      "type": "mc",
+      "q": "A stock shows IV rank of 35 but IV percentile of 92. What most likely explains the gap?",
+      "choices": [
+        "The data vendor made an error - the two must always be close",
+        "A brief extreme IV spike set a very high 52-week high, stretching the range that IV rank uses, while IV was actually below today's level on 92% of days",
+        "The stock's realized volatility is higher than its implied volatility",
+        "IV rank uses calendar days while IV percentile uses trading days"
+      ],
+      "answer": 1,
+      "explain": "IV rank measures position within the 52-week high-low range, so one outlier spike at the high drags rank down for the rest of the year. IV percentile counts the fraction of days IV was below today's level, so it reflects the whole distribution. When they disagree, percentile is usually the more honest reading."
+    },
+    {
+      "type": "mc",
+      "q": "In equity index options, out-of-the-money puts typically trade at higher implied volatility than equidistant out-of-the-money calls because:",
+      "choices": [
+        "Puts have more time value than calls at the same distance from spot",
+        "Market makers are forbidden from selling puts below the ATM volatility",
+        "Crash risk and persistent institutional put-hedging demand bid up downside strikes, while call overwriting supplies the upside",
+        "Puts expire earlier in the day than calls"
+      ],
+      "answer": 2,
+      "explain": "Equity indexes gap down harder than up, institutions systematically buy OTM puts for protection and sell OTM calls in overwriting programs, and IV rises when spot falls (spot-vol correlation). All three effects make downside strikes trade rich - the equity skew."
+    },
+    {
+      "type": "mc",
+      "q": "The IV term structure on an index flips from contango into backwardation (front-month IV above back-month IV). This most commonly signals:",
+      "choices": [
+        "Near-term stress or a known imminent event, with vol expected to normalize afterward",
+        "That long-dated options have become free of time decay",
+        "A calm market where premium selling is safest",
+        "That the exchange has raised margin requirements"
+      ],
+      "answer": 0,
+      "explain": "Backwardation means the market is paying up for immediate movement relative to later movement - a crisis in progress or a near-term catalyst - and expects vol to mean-revert once it passes. It is one of the cleanest regime warnings available."
+    },
+    {
+      "type": "mc",
+      "q": "Which best describes the P&L profile of systematically SELLING index volatility to harvest the variance risk premium?",
+      "choices": [
+        "Many small losses with occasional huge wins",
+        "Symmetric wins and losses around zero",
+        "Many small wins with rare, potentially catastrophic losses",
+        "Steady profits with no tail risk as long as positions are delta-hedged"
+      ],
+      "answer": 2,
+      "explain": "Implied vol exceeds realized vol on average, so vol sellers win most of the time - but the premium is compensation for crash insurance, and the rare losses cluster in market crises and can erase years of gains. Negative skew is the defining feature, and delta-hedging does not remove the gap/vol tail."
+    },
+    {
+      "type": "numeric",
+      "q": "A stock trades at $64.00 with annualized IV of 32%. Using the IV/16 approximation, what is the 1-day expected move in dollars? Round to the nearest cent.",
+      "answer": 1.28,
+      "tolerance": 0.02,
+      "unit": "$",
+      "explain": "Daily move = IV/16 = 32%/16 = 2% per day. $64.00 x 0.02 = $1.28."
+    },
+    {
+      "type": "numeric",
+      "q": "A stock trades at $150.00 with annualized IV of 48%. Using the square-root-of-time rule with 252 trading days per year, what is the 1-standard-deviation expected move in dollars over the next 4 trading days? Round to the nearest cent.",
+      "answer": 9.07,
+      "tolerance": 0.1,
+      "unit": "$",
+      "explain": "sigma_4d = 0.48 x sqrt(4/252) = 0.48 x 0.12599 = 0.060474. Move = $150 x 0.060474 = $9.07."
+    }
+  ]
+}
